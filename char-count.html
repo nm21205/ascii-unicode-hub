@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>글자수 세기 · 바이트(Byte) 계산기 — 자소서·SMS·UTF-8·EUC-KR - 아스키코드 변환기 | ascii.pe.kr</title>
+  <meta name="description" content="아스키코드 변환기 | 텍스트를 붙여 넣으면 공백 포함·제외 글자수, 단어 수, 줄 수, 원고지(200자) 매수, UTF-8 바이트(한글 3·영문 1·이모지 4), EUC-KR(CP949) 바이트(한글 2·영문 1)를 실시간으로 계산합니다. 자소서·SMS·블로그 글자수 확인용 무료 도구.">
+  <meta name="keywords" content="글자수 세기, 바이트 계산기, 글자수 계산기, UTF-8 바이트, EUC-KR 바이트, 자소서 글자수, SMS 글자수, 원고지 매수, 단어 수 세기, 공백 제외 글자수">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ascii.pe.kr/char-count.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="글자수 세기 · 바이트(Byte) 계산기 — 자소서·SMS·UTF-8·EUC-KR - 아스키코드 변환기">
+  <meta property="og:site_name" content="아스키코드 변환기">
+  <meta property="og:description" content="공백 포함·제외 글자수, 단어·줄 수, 원고지 매수, UTF-8·EUC-KR 바이트를 입력 즉시 계산합니다.">
+  <meta property="og:url" content="https://ascii.pe.kr/char-count.html">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/x-icon" sizes="any" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "글자수 세기 · 바이트(Byte) 계산기",
+    "url": "https://ascii.pe.kr/char-count.html",
+    "isPartOf": { "@type": "WebSite", "name": "아스키코드 변환기", "url": "https://ascii.pe.kr/" },
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "공백 포함·제외 글자수, 단어 수, 줄 수, 원고지 매수, UTF-8·EUC-KR(CP949) 바이트를 실시간으로 계산하는 무료 도구",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9677892204769800" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="아스키코드 변환기 홈">
+        <span class="logo-mark" aria-hidden="true">^_^</span>
+        <span class="logo-text">아스키코드 변환기<small>ASCII · Unicode Toolkit</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+        <a href="index.html">변환기</a>
+        <a href="index.html#quick-tools" aria-current="page">빠른 도구</a>
+        <a href="ascii-table.html">아스키 표</a>
+        <a href="symbols.html">특수문자</a>
+        <a href="guides/ascii-code-guide.html">가이드</a>
+        <a href="about.html">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="위치 경로">
+        <a href="index.html">홈</a><span class="sep">›</span><a href="index.html#quick-tools">빠른 도구</a><span class="sep">›</span><span>글자수 세기 · 바이트 계산기</span>
+      </nav>
+      <h1>글자수 세기 · 바이트(Byte) 계산기</h1>
+      <p>자소서·SMS·블로그 글을 붙여 넣으면 <strong>공백 포함·제외 글자수, 단어 수, 줄 수, 원고지(200자) 매수</strong>는 물론 <strong>UTF-8 바이트</strong>와 <strong>EUC-KR(CP949) 바이트</strong>까지 즉시 계산합니다. 입력한 내용은 브라우저에서만 처리되며 서버로 전송되지 않습니다.</p>
+    </div>
+  </section>
+
+  <main id="main">
+    <div class="container">
+      <!-- ================= 입력 + 실시간 집계 ================= -->
+      <section class="section" style="padding-top: 8px;" aria-label="글자수와 바이트 계산기">
+        <div class="tool-panel">
+          <label class="field-label" for="ccInput">글자 수와 바이트를 셀 텍스트를 입력하거나 붙여넣으세요</label>
+          <div class="test-box">
+            <textarea id="ccInput" spellcheck="false" autocomplete="off" placeholder="여기에 글을 입력하거나 붙여넣으면 바로 계산됩니다.">저는 맡은 일을 끝까지 해내는 사람입니다.
+문제가 생기면 원인을 먼저 찾고, 해결책을 하나씩 확인합니다.</textarea>
+          </div>
+
+          <div class="chips">
+            <span class="chips-label">예시</span>
+            <button type="button" class="chip cc-sample" data-sample="cover">자소서 문단</button>
+            <button type="button" class="chip cc-sample" data-sample="sms">SMS 문자</button>
+            <button type="button" class="chip cc-sample" data-sample="blog">블로그 글</button>
+            <button type="button" class="chip cc-sample" data-sample="emoji">이모지 포함</button>
+            <button type="button" class="chip cc-sample" data-sample="notice">공지 문구</button>
+          </div>
+
+          <div class="cc-actions">
+            <button type="button" class="btn primary" id="ccCopy">전체 복사</button>
+            <button type="button" class="btn" id="ccRemoveSpaces">공백 제거</button>
+            <button type="button" class="btn" id="ccRemoveNewlines">줄바꿈 제거</button>
+            <button type="button" class="btn" id="ccClear">지우기</button>
+          </div>
+
+          <div class="result-head">
+            <h2>실시간 집계</h2>
+            <span class="hint">입력하는 즉시 계산됩니다 · 글자 수는 유니코드 문자(이모지 1자) 기준</span>
+          </div>
+
+          <div class="cc-grid" id="ccStats">
+            <div class="cc-stat highlight">
+              <span class="cc-label">공백 포함 글자수</span>
+              <strong class="cc-value" id="ccWithSpaces">0자</strong>
+              <span class="cc-sub">띄어쓰기·줄바꿈 포함</span>
+            </div>
+            <div class="cc-stat highlight">
+              <span class="cc-label">공백 제외 글자수</span>
+              <strong class="cc-value" id="ccNoSpaces">0자</strong>
+              <span class="cc-sub">공백·줄바꿈 제외</span>
+            </div>
+            <div class="cc-stat">
+              <span class="cc-label">단어 수</span>
+              <strong class="cc-value" id="ccWords">0단어</strong>
+              <span class="cc-sub">공백으로 구분</span>
+            </div>
+            <div class="cc-stat">
+              <span class="cc-label">줄 수</span>
+              <strong class="cc-value" id="ccLines">0줄</strong>
+              <span class="cc-sub">빈 줄 포함</span>
+            </div>
+            <div class="cc-stat">
+              <span class="cc-label">원고지(200자) 매수</span>
+              <strong class="cc-value" id="ccManuscript">0매</strong>
+              <span class="cc-sub">공백 제외 글자수 ÷ 200</span>
+            </div>
+            <div class="cc-stat accent">
+              <span class="cc-label">UTF-8 바이트</span>
+              <strong class="cc-value" id="ccUtf8">0바이트</strong>
+              <span class="cc-sub">한글 3 · 영문/숫자 1 · 이모지 4</span>
+            </div>
+            <div class="cc-stat violet">
+              <span class="cc-label">EUC-KR(CP949) 바이트</span>
+              <strong class="cc-value" id="ccEuckr">0바이트</strong>
+              <span class="cc-sub" id="ccEuckrSub">한글 2 · 영문/숫자 1바이트</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 문자별 바이트 내역 ================= -->
+      <section class="section" aria-label="입력한 글자의 문자별 바이트 내역">
+        <div class="section-head">
+          <h2>입력한 글자의 문자별 바이트 내역</h2>
+          <p>같은 글자라도 인코딩에 따라 바이트 수가 달라집니다. 입력한 텍스트에 나온 고유 문자를 순서대로 보여 줍니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table cc-break-table">
+            <thead>
+              <tr>
+                <th scope="col">문자</th>
+                <th scope="col">유니코드</th>
+                <th scope="col">UTF-8</th>
+                <th scope="col">EUC-KR(CP949)</th>
+                <th scope="col">설명</th>
+              </tr>
+            </thead>
+            <tbody id="ccBreakBody"></tbody>
+          </table>
+        </div>
+        <p class="table-summary" id="ccBreakNote" style="margin-top: 8px;"></p>
+      </section>
+
+      <!-- ================= 계산 원리 ================= -->
+      <section class="section" aria-label="문자별 바이트 계산 원리">
+        <div class="section-head">
+          <h2>UTF-8과 EUC-KR(CP949) 바이트는 왜 다른가요?</h2>
+          <p>글자 수는 같아도 저장 방식(인코딩)이 다르면 바이트 수가 달라집니다. 자소서·SMS·DB에서 쓰는 기준을 함께 정리했습니다.</p>
+        </div>
+
+        <div class="cc-principle-grid">
+          <div class="cc-principle-card">
+            <h3>UTF-8 — 전 세계 표준, 1~4바이트</h3>
+            <p>아스키 영문·숫자·기본 기호는 <strong>1바이트</strong>, 악센트 문자 등은 2바이트, 한글·한자·대부분의 기호는 <strong>3바이트</strong>, 이모지처럼 보충 평면(U+10000 이상) 문자는 <strong>4바이트</strong>를 씁니다. 웹 페이지, 스마트폰, 최신 데이터베이스(MySQL <code class="inline-code">utf8mb4</code>)의 기본입니다.</p>
+          </div>
+          <div class="cc-principle-card">
+            <h3>EUC-KR · CP949 — 한글 2바이트, 영문 1바이트</h3>
+            <p>1980년대 KS X 1001 완성형 한글을 담은 인코딩으로 한글 한 글자가 <strong>2바이트</strong>입니다. CP949(확장 완성형)는 여기에 11,172개 한글 음절을 모두 담아 같은 2바이트로 저장합니다. 자소서 입력창, SMS 문자 기준, 오래된 게시판·DB의 <code class="inline-code">varchar</code> 바이트 제한이 이 방식을 씁니다. 이모지와 일부 기호(✓ 등)는 표현할 수 없습니다.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">문자</th>
+                <th scope="col">유니코드</th>
+                <th scope="col">UTF-8</th>
+                <th scope="col">EUC-KR(CP949)</th>
+                <th scope="col">설명</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="ascii-char">A</span></td><td class="mono">U+0041</td><td class="mono">1바이트 (41)</td><td>1바이트</td><td>아스키 영문 대문자</td></tr>
+              <tr><td><span class="ascii-char">가</span></td><td class="mono">U+AC00</td><td class="mono">3바이트 (EA B0 80)</td><td>2바이트</td><td>한글 음절</td></tr>
+              <tr><td><span class="ascii-char">한</span></td><td class="mono">U+D55C</td><td class="mono">3바이트 (ED 95 9C)</td><td>2바이트</td><td>한글 음절</td></tr>
+              <tr><td><span class="ascii-char">中</span></td><td class="mono">U+4E2D</td><td class="mono">3바이트 (E4 B8 AD)</td><td>2바이트</td><td>한자 (CJK 통합 한자)</td></tr>
+              <tr><td><span class="ascii-char">·</span></td><td class="mono">U+00B7</td><td class="mono">2바이트 (C2 B7)</td><td>2바이트</td><td>가운뎃점</td></tr>
+              <tr><td><span class="ascii-char">✓</span></td><td class="mono">U+2713</td><td class="mono">3바이트 (E2 9C 93)</td><td>표현 불가</td><td>KS X 1001에 없는 체크 기호</td></tr>
+              <tr><td><span class="ascii-char">😀</span></td><td class="mono">U+1F600</td><td class="mono">4바이트 (F0 9F 98 80)</td><td>표현 불가</td><td>이모지 (보충 평면)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip" style="margin-top: 18px;">
+          <strong>이모지는 왜 UTF-8에서 4바이트일까요?</strong> UTF-8은 문자 번호(코드 포인트)의 크기에 따라 바이트 수가 정해집니다. 아스키(0~7F)는 7비트라 1바이트, 한글(AC00~D7A3)은 16비트 이내라 3바이트, 이모지 😀(U+1F600)는 U+FFFF를 넘어 21비트가 필요하므로 <code class="inline-code">11110xxx 10xxxxxx 10xxxxxx 10xxxxxx</code> 형태의 <strong>4바이트</strong>가 됩니다. 자바스크립트 문자열(UTF-16)에서는 서로게이트 페어 <code class="inline-code">D83D DE00</code> 두 칸을 차지해 <code class="inline-code">"😀".length</code>가 2로 나옵니다. 이 계산기는 사람이 세는 기준처럼 이모지를 1자로 셉니다.
+        </div>
+        <div class="callout warn">
+          <strong>SMS·LMS 기준:</strong> 국내 문자 메시지는 EUC-KR 기준으로 90바이트까지 SMS(단문)로 발송됩니다. 한글은 2바이트라 약 45자, 영문·숫자는 1바이트라 90자까지 들어가고, 이를 넘으면 MMS/LMS로 바뀝니다. 같은 문장이라도 이모지가 섞이면 문자 메시지에서 깨지거나 발송 형식이 달라질 수 있습니다.
+        </div>
+      </section>
+
+      <!-- ================= FAQ ================= -->
+      <section class="section" aria-label="자주 묻는 질문">
+        <div class="section-head">
+          <h2>자주 묻는 질문 (FAQ)</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>자소서 글자수는 공백을 포함해서 세나요?</summary>
+            <div class="faq-a"><p>기업·기관마다 기준이 다르지만, 대부분의 자기소개서 입력 시스템은 <strong>공백 포함 글자수</strong>로 상한을 제한합니다. 위 계산기의 <em>공백 포함 글자수</em>와 <em>공백 제외 글자수</em>를 함께 확인하고, 지원처의 안내 문구(예: "공백 포함 1,000자 이내")에 맞춰 판단하세요.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>UTF-8 바이트와 EUC-KR 바이트가 다른 이유는 무엇인가요?</summary>
+            <div class="faq-a"><p>같은 한글 '가'(U+AC00)도 UTF-8에서는 <code class="inline-code">EA B0 80</code> 3바이트, EUC-KR(CP949)에서는 2바이트입니다. UTF-8은 전 세계 문자를 한 가지 규칙으로 담는 가변 길이 인코딩이고, EUC-KR은 한글을 2바이트로 담도록 만든 한국어 전용 인코딩이기 때문입니다. 웹·앱은 UTF-8, 오래된 게시판·문자 메시지·바이트 제한 DB는 EUC-KR 기준인 경우가 많습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>SMS 글자수 제한은 왜 90바이트인가요?</summary>
+            <div class="faq-a"><p>국내 SMS(단문 문자)는 EUC-KR 기준 본문 90바이트까지 보낼 수 있습니다. 한글은 1자에 2바이트이므로 약 45자, 영문·숫자·공백은 1바이트이므로 90자까지 들어갑니다. 90바이트를 넘으면 LMS(장문)·MMS로 자동 전환되거나 요금이 달라질 수 있어, 문자를 보내기 전에 EUC-KR 바이트를 확인하면 좋습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>이모지는 몇 글자로 세나요?</summary>
+            <div class="faq-a"><p>이 계산기는 유니코드 문자(코드 포인트) 기준으로 <strong>이모지 1개를 1자</strong>로 셉니다. 다만 자바스크립트의 <code class="inline-code">"😀".length</code>는 UTF-16 서로게이트 페어 때문에 2로 나오고, UTF-8로 저장하면 <strong>4바이트</strong>입니다. 👨‍👩‍👧‍👦처럼 여러 이모지가 ZWJ로 결합된 조합 이모지는 코드 포인트가 여러 개라 글자수 계산 방식에 따라 달라질 수 있습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>원고지(200자) 매수는 어떻게 계산하나요?</summary>
+            <div class="faq-a"><p>원고지 1매는 200자 기준이므로 <strong>공백 제외 글자수 ÷ 200</strong>으로 계산하고 소수 둘째 자리에서 반올림합니다. 예를 들어 공백 제외 450자라면 약 2.25매입니다. 원고지 매수를 공백 포함으로 세는 곳도 있으니 제출처 기준을 함께 확인하세요.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>EUC-KR로 표현할 수 없는 문자는 어떻게 표시되나요?</summary>
+            <div class="faq-a"><p>이모지(😀)나 KS X 1001·CP949에 없는 일부 기호(✓ 등)는 EUC-KR로 저장할 수 없습니다. 계산기는 이런 문자를 <strong>"표현 불가"</strong>로 표시하고 EUC-KR 바이트 합계에서 제외합니다. 문자 메시지나 EUC-KR DB 컬럼에 이런 문자를 넣으면 깨지거나 저장 오류가 날 수 있으니 UTF-8 환경을 사용하세요.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <div class="cta-card">
+        <div>
+          <h3>입력한 글자의 유니코드·UTF-8 바이트를 더 자세히 보고 싶다면</h3>
+          <p>문자를 넣으면 아스키코드·유니코드·UTF-8·HTML 엔티티·URL 인코딩 값을 한 번에 보여 주는 변환기가 있습니다.</p>
+        </div>
+        <a class="cta-btn" href="index.html">문자 ↔ 코드 변환기 열기 →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">^_^</span>
+            <span class="logo-text">아스키코드 변환기<small>ASCII · Unicode Toolkit</small></span>
+          </a>
+          <p>문자와 코드를 오가는 가장 빠른 방법. 아스키코드·유니코드·UTF-8·HTML 엔티티·URL 인코딩을 브라우저에서 안전하게 변환합니다. 입력 내용은 서버로 전송되지 않습니다.</p>
+        </div>
+        <div class="footer-col">
+          <h4>도구</h4>
+          <ul>
+            <li><a href="index.html">문자 ↔ 코드 변환기</a></li>
+            <li><a href="ascii-table.html">아스키코드 전체 표</a></li>
+            <li><a href="symbols.html">특수문자 모음</a></li>
+            <li><a href="blank.html">공백문자·투명 닉네임 복사</a></li>
+            <li><a href="ascii-art.html">아스키 아트 만들기</a></li>
+            <li><a href="url-encode.html">URL 인코딩 변환기</a></li>
+            <li><a href="html-entities.html">HTML 엔티티 표</a></li>
+            <li><a href="char-count.html">글자수 세기·바이트 계산기</a></li>
+            <li><a href="emoji.html">한글 검색 이모지 복사</a></li>
+            <li><a href="base-convert.html">진수·Base64 변환기</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>가이드</h4>
+          <ul>
+            <li><a href="guides/ascii-code-guide.html">아스키코드 원리와 구성</a></li>
+            <li><a href="guides/unicode-utf8-guide.html">유니코드 vs UTF-8, 한글 깨짐</a></li>
+            <li><a href="guides/url-encoding-html-entity-guide.html">URL 인코딩과 HTML 엔티티</a></li>
+            <li><a href="guides/escape-characters-guide.html">이스케이프 문자 정리</a></li>
+            <li><a href="guides/control-characters.html">제어문자(CR·LF·TAB·ESC) 정리</a></li>
+            <li><a href="guides/korean-encoding-fix.html">한글 깨짐 해결 (CSV·EUC-KR)</a></li>
+            <li><a href="guides/nickname-symbols.html">게임 닉네임·SNS 꾸미기 기호</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>안내</h4>
+          <ul>
+            <li><a href="about.html">사이트 소개</a></li>
+            <li><a href="privacy.html">개인정보처리방침</a></li>
+            <li><a href="contact.html">문의하기</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="footerYear">2026</span> 아스키코드 변환기. 모든 변환은 브라우저에서 처리됩니다.</span>
+        <span>문의: dnflghdyd@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/visit-counter.js"></script>
+  <script src="js/char-count.js"></script>
+</body>
+</html>

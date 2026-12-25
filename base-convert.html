@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2·8·10·16진수 변환기 &amp; Base64 인코더·디코더 (한글 UTF-8) - 아스키코드 변환기 | ascii.pe.kr</title>
+  <meta name="description" content="아스키코드 변환기 | 2진수(BIN)·8진수(OCT)·10진수(DEC)·16진수(HEX) 중 어느 칸에 입력해도 나머지 진수가 실시간으로 바뀌는 진수 변환기와, 한글 UTF-8을 깨뜨리지 않는 Base64 인코더·디코더(URL-safe 옵션)를 한 페이지에서 제공합니다. 음수와 큰 정수(BigInt)도 지원합니다.">
+  <meta name="keywords" content="진수 변환기, 16진수 변환, 2진수 변환, 8진수 변환, 10진수 변환, Base64 인코딩, Base64 디코딩, 한글 Base64, UTF-8 Base64, URL-safe Base64, 아스키코드 변환">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ascii.pe.kr/base-convert.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2·8·10·16진수 변환기 &amp; Base64 인코더·디코더 (한글 UTF-8) - 아스키코드 변환기">
+  <meta property="og:site_name" content="아스키코드 변환기">
+  <meta property="og:description" content="2·8·10·16진수를 실시간 동기화로 변환하고, 한글 UTF-8을 깨지 않게 Base64로 인코딩·디코딩하세요.">
+  <meta property="og:url" content="https://ascii.pe.kr/base-convert.html">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/x-icon" sizes="any" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2·8·10·16진수 & Base64 변환기",
+    "url": "https://ascii.pe.kr/base-convert.html",
+    "isPartOf": { "@type": "WebSite", "name": "아스키코드 변환기", "url": "https://ascii.pe.kr/" },
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "2·8·10·16진수를 실시간으로 동기화해 변환하고, UTF-8 한글을 깨지 않게 Base64 인코딩·디코딩하는 무료 웹 도구",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9677892204769800" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="아스키코드 변환기 홈">
+        <span class="logo-mark" aria-hidden="true">^_^</span>
+        <span class="logo-text">아스키코드 변환기<small>ASCII · Unicode Toolkit</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+        <a href="index.html">변환기</a>
+        <a href="index.html#quick-tools" aria-current="page">빠른 도구</a>
+        <a href="ascii-table.html">아스키 표</a>
+        <a href="symbols.html">특수문자</a>
+        <a href="guides/ascii-code-guide.html">가이드</a>
+        <a href="about.html">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="위치 경로">
+        <a href="index.html">홈</a><span class="sep">›</span><a href="index.html#quick-tools">빠른 도구</a><span class="sep">›</span><span>2·8·10·16진수 &amp; Base64 변환기</span>
+      </nav>
+      <h1>2·8·10·16진수 &amp; Base64 변환기</h1>
+      <p><strong>2진수(BIN)·8진수(OCT)·10진수(DEC)·16진수(HEX)</strong> 중 어느 칸에 입력해도 나머지 세 칸이 실시간으로 바뀌고, <strong>Base64 인코더·디코더</strong>는 한글 UTF-8을 깨뜨리지 않고 변환합니다. 음수와 아주 큰 정수(<code class="inline-code">BigInt</code>)도 지원하며, 입력한 내용은 브라우저에서만 처리됩니다.</p>
+    </div>
+  </section>
+
+  <main id="main">
+    <div class="container">
+      <!-- ================= 변환기 (탭 2개) ================= -->
+      <section class="section" style="padding-top: 8px;" aria-label="진수 및 Base64 변환기">
+        <div class="tool-card">
+          <div class="tabs" role="tablist" aria-label="변환 도구 선택">
+            <button class="tab-btn" id="tab-base" type="button" role="tab" aria-selected="true" aria-controls="panel-base" tabindex="0">
+              <span class="tab-ic">BIN·OCT·DEC·HEX</span>진수 변환기
+            </button>
+            <button class="tab-btn" id="tab-b64" type="button" role="tab" aria-selected="false" aria-controls="panel-b64" tabindex="-1">
+              <span class="tab-ic">Aa → 64</span>Base64 인코더 · 디코더
+            </button>
+          </div>
+
+          <!-- ---------- (A) 진수 변환기 ---------- -->
+          <div class="tab-panel" id="panel-base" role="tabpanel" aria-labelledby="tab-base">
+            <p class="field-label" style="margin-bottom: 10px;">네 칸 중 아무 곳에나 정수를 입력하면 나머지 세 칸이 즉시 바뀝니다. (음수는 <code class="inline-code">-</code> 부호, 아주 큰 정수도 가능)</p>
+            <div class="base-grid">
+              <div class="base-field">
+                <div class="base-field-head">
+                  <label class="base-field-label" for="baseBin">2진수 <span class="base-prefix">BIN · 0b</span></label>
+                  <button type="button" class="btn sm base-copy" data-field="bin" aria-label="2진수 값 복사">복사</button>
+                </div>
+                <input class="base-input" id="baseBin" type="text" inputmode="text" value="1000001" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="2진수 입력">
+                <p class="base-error" id="baseBinErr" aria-live="polite"></p>
+              </div>
+              <div class="base-field">
+                <div class="base-field-head">
+                  <label class="base-field-label" for="baseOct">8진수 <span class="base-prefix">OCT · 0o</span></label>
+                  <button type="button" class="btn sm base-copy" data-field="oct" aria-label="8진수 값 복사">복사</button>
+                </div>
+                <input class="base-input" id="baseOct" type="text" inputmode="text" value="101" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="8진수 입력">
+                <p class="base-error" id="baseOctErr" aria-live="polite"></p>
+              </div>
+              <div class="base-field">
+                <div class="base-field-head">
+                  <label class="base-field-label" for="baseDec">10진수 <span class="base-prefix">DEC · 10</span></label>
+                  <button type="button" class="btn sm base-copy" data-field="dec" aria-label="10진수 값 복사">복사</button>
+                </div>
+                <input class="base-input" id="baseDec" type="text" inputmode="numeric" value="65" autocomplete="off" spellcheck="false" aria-label="10진수 입력">
+                <p class="base-error" id="baseDecErr" aria-live="polite"></p>
+              </div>
+              <div class="base-field">
+                <div class="base-field-head">
+                  <label class="base-field-label" for="baseHex">16진수 <span class="base-prefix">HEX · 0x</span></label>
+                  <button type="button" class="btn sm base-copy" data-field="hex" aria-label="16진수 값 복사">복사</button>
+                </div>
+                <input class="base-input" id="baseHex" type="text" inputmode="text" value="41" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="16진수 입력">
+                <p class="base-error" id="baseHexErr" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="base-toolbar">
+              <label class="base-check" for="baseGroupToggle">
+                <input type="checkbox" id="baseGroupToggle"> 2진수 4비트 단위로 띄어쓰기 보기 (예: 1111 1111)
+              </label>
+            </div>
+
+            <div class="chips">
+              <span class="chips-label">예시</span>
+              <button type="button" class="chip base-chip" data-radix="dec" data-value="65">10진수 65 (A)</button>
+              <button type="button" class="chip base-chip" data-radix="dec" data-value="255">10진수 255 (FF)</button>
+              <button type="button" class="chip base-chip" data-radix="hex" data-value="FF">16진수 FF</button>
+              <button type="button" class="chip base-chip" data-radix="bin" data-value="1010">2진수 1010</button>
+              <button type="button" class="chip base-chip" data-radix="oct" data-value="777">8진수 777</button>
+              <button type="button" class="chip base-chip" data-radix="dec" data-value="-42">음수 -42</button>
+              <button type="button" class="chip base-chip" data-radix="dec" data-value="44032">10진수 44032 (가)</button>
+              <button type="button" class="chip base-chip" data-radix="dec" data-value="18446744073709551615">2^64-1 (큰 정수)</button>
+            </div>
+
+            <div class="result-head">
+              <h2>문자 미리보기</h2>
+              <span class="hint">입력한 정수가 아스키·유니코드에서 어떤 문자인지 보여 줍니다.</span>
+            </div>
+            <div class="base-preview muted" id="baseCharPreview" aria-live="polite">값을 입력하면 해당 정수가 가리키는 아스키·유니코드 문자를 함께 보여 줍니다.</div>
+          </div>
+
+          <!-- ---------- (B) Base64 ---------- -->
+          <div class="tab-panel" id="panel-b64" role="tabpanel" aria-labelledby="tab-b64" hidden>
+            <div class="mode-group" role="group" aria-label="Base64 변환 방향">
+              <span class="mode-label">변환 방향</span>
+              <button class="mode-btn b64-mode-btn" type="button" data-mode="encode" aria-pressed="true">텍스트 → Base64 (인코딩)</button>
+              <button class="mode-btn b64-mode-btn" type="button" data-mode="decode" aria-pressed="false">Base64 → 텍스트 (디코딩)</button>
+            </div>
+
+            <label class="field-label" for="b64Input">변환할 텍스트 또는 Base64 문자열을 입력하세요</label>
+            <div class="test-box">
+              <textarea id="b64Input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="예: 안녕하세요 또는 7JWI64WV7ZWY7IS47JqU">안녕하세요</textarea>
+            </div>
+
+            <div class="chips">
+              <span class="chips-label">예시</span>
+              <button type="button" class="chip b64-chip" data-mode="encode" data-text="안녕하세요">안녕하세요</button>
+              <button type="button" class="chip b64-chip" data-mode="encode" data-text="한글">한글</button>
+              <button type="button" class="chip b64-chip" data-mode="encode" data-text="Hello, World!">Hello, World!</button>
+              <button type="button" class="chip b64-chip" data-mode="encode" data-text="😀 이모지">😀 이모지</button>
+              <button type="button" class="chip b64-chip" data-mode="decode" data-text="7ZWc6riA">7ZWc6riA (한글)</button>
+              <button type="button" class="chip b64-chip" data-mode="decode" data-text="SGVsbG8sIFdvcmxkIQ==">SGVsbG8sIFdvcmxkIQ==</button>
+              <button type="button" class="chip b64-chip" data-mode="decode" data-text="7JWI64WV7ZWY7IS47JqU">7JWI64WV7ZWY7IS47JqU</button>
+            </div>
+
+            <div class="result-head">
+              <h2>변환 결과</h2>
+              <span class="hint">한글은 UTF-8로 먼저 바이트 변환한 뒤 Base64로 인코딩해 깨지지 않습니다.</span>
+            </div>
+            <div id="b64Note" class="msg-note error" role="alert" hidden></div>
+            <div class="test-box">
+              <label class="field-label" for="b64Output">결과</label>
+              <textarea id="b64Output" class="result-textarea" readonly spellcheck="false" aria-label="Base64 변환 결과"></textarea>
+            </div>
+            <div class="b64-meta" id="b64Meta" aria-live="polite"></div>
+
+            <div class="b64-opt-row">
+              <label class="base-check" for="b64UrlSafe">
+                <input type="checkbox" id="b64UrlSafe"> URL-safe Base64 사용 (+, / 대신 -, _ 사용하고 = 패딩 생략)
+              </label>
+            </div>
+
+            <div class="result-actions">
+              <button type="button" class="btn primary" id="b64Copy">결과 복사</button>
+              <button type="button" class="btn" id="b64Swap">결과를 입력으로 보내기 ⇄</button>
+              <button type="button" class="btn" id="b64Clear">입력 지우기</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 진수와 아스키코드 ================= -->
+      <section class="section" aria-label="2·8·16진수와 아스키코드의 관계">
+        <div class="section-head">
+          <h2>2·8·16진수와 아스키코드, 이렇게 이어집니다</h2>
+          <p>컴퓨터는 0과 1(2진수)로 저장하지만, 사람이 읽기 쉽도록 4비트씩 묶어 16진수 한 자리로 적습니다. 아스키코드도 결국 같은 숫자를 진법만 바꿔 쓴 것입니다.</p>
+        </div>
+        <div class="cc-principle-grid">
+          <div class="cc-principle-card">
+            <h3>2진수 · 8진수 · 16진수의 관계</h3>
+            <p><strong>1비트</strong>는 0/1 두 가지, 4비트는 0~15(16가지)라 <strong>16진수 한 자리</strong>가 정확히 4비트와 같습니다. 8진수 한 자리는 3비트를 묶은 것이라 리눅스 파일 권한(<code class="inline-code">755</code> → rwxr-xr-x)이나 오래된 시스템에서 자주 만납니다. 2진수를 4자리씩 띄워 읽으면 16진수로 바꾸기 훨씬 쉽습니다.</p>
+          </div>
+          <div class="cc-principle-card">
+            <h3>아스키코드 = 0~127번 문자 약속</h3>
+            <p>영문 대문자 <strong>A</strong>는 10진수 <strong>65</strong> = 16진수 <strong>0x41</strong> = 8진수 <strong>0o101</strong> = 2진수 <strong>0b1000001</strong>입니다. 소문자 a는 0x61(97), 숫자 문자 0은 0x30(48), 공백은 0x20(32), 줄바꿈 LF는 0x0A(10)입니다. 위 진수 변환기에 65를 넣고 16진수 칸에서 41을 확인해 보세요.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" style="min-width: 620px;">
+            <thead>
+              <tr>
+                <th scope="col">문자</th>
+                <th scope="col">10진수 (DEC)</th>
+                <th scope="col">8진수 (OCT)</th>
+                <th scope="col">16진수 (HEX)</th>
+                <th scope="col">2진수 (BIN)</th>
+                <th scope="col">설명</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="ascii-char">A</span></td><td class="mono">65</td><td class="mono">101</td><td class="mono">41</td><td class="mono">1000001</td><td>영문 대문자 A</td></tr>
+              <tr><td><span class="ascii-char">a</span></td><td class="mono">97</td><td class="mono">141</td><td class="mono">61</td><td class="mono">1100001</td><td>영문 소문자 a (A + 32)</td></tr>
+              <tr><td><span class="ascii-char">0</span></td><td class="mono">48</td><td class="mono">60</td><td class="mono">30</td><td class="mono">110000</td><td>숫자 문자 '0'</td></tr>
+              <tr><td><span class="ascii-char space">공백</span></td><td class="mono">32</td><td class="mono">40</td><td class="mono">20</td><td class="mono">100000</td><td>스페이스(SP)</td></tr>
+              <tr><td><span class="ascii-char ctrl">LF</span></td><td class="mono">10</td><td class="mono">12</td><td class="mono">0A</td><td class="mono">1010</td><td>줄바꿈 (Line Feed)</td></tr>
+              <tr><td><span class="ascii-char ctrl">ESC</span></td><td class="mono">27</td><td class="mono">33</td><td class="mono">1B</td><td class="mono">11011</td><td>이스케이프 (제어문자)</td></tr>
+              <tr><td><span class="ascii-char ctrl">DEL</span></td><td class="mono">127</td><td class="mono">177</td><td class="mono">7F</td><td class="mono">1111111</td><td>삭제 (제어문자)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn" style="margin-top: 18px;">
+          <strong>음수 표시에 대해:</strong> 이 변환기는 음수를 컴퓨터 내부의 2의 보수(예: -1 → FF)가 아니라 <strong>부호(-)를 붙인 절댓값</strong>(−1 → -1, -1, -1, -1)으로 표시합니다. 2의 보수 16진수 표기가 필요하다면 8비트 기준 <code class="inline-code">256 + 값</code>(예: -1 → 255 = FF)으로 바꿔 입력하세요.
+        </div>
+      </section>
+
+      <!-- ================= Base64 설명 ================= -->
+      <section class="section" aria-label="Base64 원리와 실무 활용">
+        <div class="section-head">
+          <h2>Base64는 무엇이고, 왜 쓰나요?</h2>
+          <p>Base64는 바이너리 데이터를 텍스트로만 오갈 수 있는 통로(이메일, URL, JSON, HTML 속성)에 안전하게 싣기 위한 <strong>텍스트 인코딩</strong>입니다. 암호화가 아닙니다.</p>
+        </div>
+        <div class="cc-principle-grid">
+          <div class="cc-principle-card">
+            <h3>3바이트 → 4글자, 64개 문자</h3>
+            <p>알파벳 대문자 26 + 소문자 26 + 숫자 10 + <code class="inline-code">+</code>, <code class="inline-code">/</code> 두 개로 64개 문자를 씁니다. 원본 3바이트(24비트)를 6비트씩 4조각으로 나눠 4글자로 적고, 남는 바이트가 있으면 부족한 자리를 <code class="inline-code">=</code> 패딩으로 채웁니다. 그래서 크기가 원본의 약 <strong>133%</strong>(33% 증가)가 됩니다.</p>
+          </div>
+          <div class="cc-principle-card">
+            <h3>한글은 UTF-8로 먼저 바이트 변환</h3>
+            <p>자바스크립트의 <code class="inline-code">btoa("한글")</code>은 UTF-16 문자를 그대로 다뤄 오류가 나거나 깨집니다. 이 도구는 <code class="inline-code">TextEncoder</code>로 UTF-8 바이트(한글 3바이트)로 바꾼 뒤 Base64로 인코딩하고, 디코딩은 <code class="inline-code">TextDecoder("utf-8")</code>로 되돌립니다. "안녕하세요"(15바이트) → <code class="inline-code">7JWI64WV7ZWY7IS47JqU</code>(20자)입니다.</p>
+          </div>
+          <div class="cc-principle-card">
+            <h3>URL-safe Base64</h3>
+            <p>기본 Base64의 <code class="inline-code">+</code>와 <code class="inline-code">/</code>는 URL·파일 이름에서 문제를 일으킬 수 있어, URL-safe 변형은 각각 <code class="inline-code">-</code>와 <code class="inline-code">_</code>로 바꾸고 <code class="inline-code">=</code> 패딩을 생략합니다. JWT(JSON Web Token)가 이 형식을 씁니다. 이 도구의 디코더는 두 형식을 모두 자동으로 받아들입니다.</p>
+          </div>
+          <div class="cc-principle-card">
+            <h3>어디에 쓰이나요?</h3>
+            <p>HTML·CSS에 이미지를 직접 넣는 <code class="inline-code">data:image/png;base64,...</code> 데이터 URL, 이메일 첨부(MIME), HTTP Basic 인증 헤더(<code class="inline-code">Basic base64(아이디:비밀번호)</code>), JWT 토큰, API가 바이너리를 JSON으로 주고받을 때 사용합니다. 누구나 바로 디코딩할 수 있으므로 비밀번호·개인정보를 숨기는 용도로 쓰면 안 됩니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FAQ ================= -->
+      <section class="section" aria-label="자주 묻는 질문">
+        <div class="section-head">
+          <h2>자주 묻는 질문 (FAQ)</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Base64로 바꾸면 암호화되나요?</summary>
+            <div class="faq-a"><p>아니요. Base64는 <strong>암호화가 아니라 인코딩</strong>입니다. 누구나 이 페이지의 디코더나 온라인 도구로 즉시 원래 내용으로 되돌릴 수 있습니다. 비밀번호, 주민등록번호, 개인정보를 숨기려고 Base64를 쓰면 안 되며, 꼭 필요한 곳에는 별도의 암호화(HTTPS, AES 등)를 사용해야 합니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>한글을 Base64로 바꾸면 왜 깨지나요?</summary>
+            <div class="faq-a"><p>브라우저의 <code class="inline-code">btoa()</code>는 Latin-1(1바이트) 문자만 받기 때문에 한글 문자열을 그대로 넣으면 <code class="inline-code">InvalidCharacterError</code>가 나거나 깨집니다. <strong>UTF-8 바이트로 바꾼 뒤</strong> 인코딩해야 합니다. 이 도구는 <code class="inline-code">TextEncoder</code>/<code class="inline-code">TextDecoder</code>를 사용해 한글·이모지를 포함한 UTF-8 텍스트를 정확히 처리합니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Base64 결과가 원본보다 왜 33% 커지나요?</summary>
+            <div class="faq-a"><p>원본 3바이트(24비트)를 6비트씩 4조각으로 나눠 4글자(4바이트)로 적기 때문에 3→4, 즉 약 133%로 늘어납니다. 1바이트가 남으면 2글자 + <code class="inline-code">==</code>, 2바이트가 남으면 3글자 + <code class="inline-code">=</code>가 됩니다. 크기가 중요한 곳에서는 gzip 같은 압축을 함께 쓰기도 합니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>진수 변환기에서 소수나 아주 큰 수도 되나요?</summary>
+            <div class="faq-a"><p>소수(예: 3.14)는 지원하지 않고 <strong>정수만</strong> 변환합니다. 소수점을 넣으면 오류 안내가 나옵니다. 대신 자바스크립트 <code class="inline-code">BigInt</code>를 사용하므로 <code class="inline-code">18446744073709551615</code>(2<sup>64</sup>-1) 같은 64비트를 넘는 큰 정수도 정확하게 변환합니다. 2진수 칸은 공백과 <code class="inline-code">0b</code>, 8진수는 <code class="inline-code">0o</code>, 16진수는 <code class="inline-code">0x</code> 접두사를 붙여 입력해도 인식합니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>8진수나 16진수는 실무에서 어디에 쓰나요?</summary>
+            <div class="faq-a"><p>16진수는 메모리 주소, 색상 코드(<code class="inline-code">#FF5733</code>), UTF-8 바이트(<code class="inline-code">EA B0 80</code>), 유니코드(<code class="inline-code">U+AC00</code>), 해시 값에 쓰입니다. 8진수는 리눅스·유닉스 파일 권한(<code class="inline-code">755</code>, <code class="inline-code">644</code>)과 C·파이썬의 8진 이스케이프(<code class="inline-code">\101</code> = 'A')에 주로 쓰입니다. 10진수는 우리가 일상에서 쓰는 숫자 표기입니다.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <div class="cta-card">
+        <div>
+          <h3>16진수 값이 어떤 유니코드 문자인지 더 자세히 알고 싶다면</h3>
+          <p>문자와 코드(2·8·10·16진수, U+, UTF-8 바이트, HTML 엔티티, URL 인코딩)를 양방향으로 변환해 보세요.</p>
+        </div>
+        <a class="cta-btn" href="index.html">문자 ↔ 코드 변환기 열기 →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">^_^</span>
+            <span class="logo-text">아스키코드 변환기<small>ASCII · Unicode Toolkit</small></span>
+          </a>
+          <p>문자와 코드를 오가는 가장 빠른 방법. 아스키코드·유니코드·UTF-8·HTML 엔티티·URL 인코딩을 브라우저에서 안전하게 변환합니다. 입력 내용은 서버로 전송되지 않습니다.</p>
+        </div>
+        <div class="footer-col">
+          <h4>도구</h4>
+          <ul>
+            <li><a href="index.html">문자 ↔ 코드 변환기</a></li>
+            <li><a href="ascii-table.html">아스키코드 전체 표</a></li>
+            <li><a href="symbols.html">특수문자 모음</a></li>
+            <li><a href="blank.html">공백문자·투명 닉네임 복사</a></li>
+            <li><a href="ascii-art.html">아스키 아트 만들기</a></li>
+            <li><a href="url-encode.html">URL 인코딩 변환기</a></li>
+            <li><a href="html-entities.html">HTML 엔티티 표</a></li>
+            <li><a href="char-count.html">글자수 세기·바이트 계산기</a></li>
+            <li><a href="emoji.html">한글 검색 이모지 복사</a></li>
+            <li><a href="base-convert.html">진수·Base64 변환기</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>가이드</h4>
+          <ul>
+            <li><a href="guides/ascii-code-guide.html">아스키코드 원리와 구성</a></li>
+            <li><a href="guides/unicode-utf8-guide.html">유니코드 vs UTF-8, 한글 깨짐</a></li>
+            <li><a href="guides/url-encoding-html-entity-guide.html">URL 인코딩과 HTML 엔티티</a></li>
+            <li><a href="guides/escape-characters-guide.html">이스케이프 문자 정리</a></li>
+            <li><a href="guides/control-characters.html">제어문자(CR·LF·TAB·ESC) 정리</a></li>
+            <li><a href="guides/korean-encoding-fix.html">한글 깨짐 해결 (CSV·EUC-KR)</a></li>
+            <li><a href="guides/nickname-symbols.html">게임 닉네임·SNS 꾸미기 기호</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>안내</h4>
+          <ul>
+            <li><a href="about.html">사이트 소개</a></li>
+            <li><a href="privacy.html">개인정보처리방침</a></li>
+            <li><a href="contact.html">문의하기</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="footerYear">2026</span> 아스키코드 변환기. 모든 변환은 브라우저에서 처리됩니다.</span>
+        <span>문의: dnflghdyd@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/visit-counter.js"></script>
+  <script src="js/base-convert.js"></script>
+</body>
+</html>

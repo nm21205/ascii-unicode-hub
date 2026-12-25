@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>아스키코드 변환기 · 아스키코드표 | 무료 ASCII·유니코드 변환 사이트</title>
+  <meta name="description" content="무료 아스키코드 변환기·아스키코드표 사이트. 텍스트를 아스키코드(10진·16진·8진·2진)·유니코드·UTF-8로 실시간 변환하고 코드에서 문자로 바로 되돌리세요.">
+  <meta name="keywords" content="아스키코드, 아스키코드표, 아스키코드 변환기, 텍스트 아스키 변환, 유니코드 변환, UTF-8 변환, 문자 코드 변환, HTML 엔티티, URL 인코딩">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ascii.pe.kr/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="아스키코드 변환기 · 아스키코드표 | 무료 ASCII·유니코드 변환 사이트">
+  <meta property="og:site_name" content="아스키코드 변환기">
+  <meta property="og:description" content="무료 아스키코드 변환기·아스키코드표 사이트. 텍스트를 아스키코드(10진·16진·8진·2진)·유니코드·UTF-8로 실시간 변환하고 코드에서 문자로 바로 되돌리세요.">
+  <meta property="og:url" content="https://ascii.pe.kr/">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="아스키코드 변환기 · 아스키코드표 | 무료 ASCII·유니코드 변환 사이트">
+  <meta name="twitter:description" content="무료 아스키코드 변환기·아스키코드표 사이트. 텍스트를 아스키코드(10진·16진·8진·2진)·유니코드·UTF-8로 실시간 변환하고 코드에서 문자로 바로 되돌리세요.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/x-icon" sizes="any" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "아스키코드 변환기",
+    "alternateName": ["아스키코드표", "ascii.pe.kr", "아스키 유니코드 검색", "무료 ASCII·유니코드 변환 사이트"],
+    "url": "https://ascii.pe.kr/",
+    "inLanguage": "ko",
+    "description": "무료 아스키코드 변환기·아스키코드표 사이트. 텍스트를 아스키코드·유니코드·UTF-8로 실시간 변환하고 코드를 문자로 되돌립니다."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "아스키코드 변환기 · 아스키코드표",
+    "url": "https://ascii.pe.kr/",
+    "isPartOf": { "@type": "WebSite", "name": "아스키코드 변환기", "url": "https://ascii.pe.kr/" },
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "문자와 아스키코드·유니코드·UTF-8·HTML 엔티티·URL 인코딩을 실시간으로 상호 변환하는 무료 아스키코드 변환기",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "아스키코드 변환은 어떻게 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "위 아스키코드 변환기의 '문자 → 코드' 탭에 텍스트를 입력하면 아스키코드 10진수·16진수·8진수·2진수, 유니코드(U+), UTF-8 바이트가 실시간으로 나옵니다. '코드 → 문자' 탭에서는 51, 0x33, U+0033 같은 코드를 다시 문자로 되돌릴 수 있습니다. 이 아스키코드 변환 사이트는 로그인 없이 무료로 쓸 수 있고, 텍스트 아스키 변환 결과를 클릭 한 번에 복사할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "아스키코드와 유니코드는 무엇이 다른가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아스키코드(ASCII)는 0~127까지 7비트로 영문 알파벳, 숫자, 기본 기호, 제어문자만 표현하는 오래된 표준입니다. 유니코드(Unicode)는 한글·한자·이모지까지 전 세계 문자에 고유한 번호(코드 포인트, U+XXXX)를 부여한 문자 집합입니다. 예를 들어 '가'는 아스키코드로는 표현할 수 없고, 유니코드로는 U+AC00이며 UTF-8로 저장하면 3바이트 EA B0 80이 됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "입력한 내용이 서버로 전송되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 이 아스키코드 변환 사이트의 모든 변환은 방문자의 브라우저 안에서 JavaScript로만 처리됩니다. 입력한 문자나 코드가 서버로 보내지지 않으며, 로그인이나 데이터베이스도 사용하지 않습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "0x33, U+0033, %33은 모두 같은 값인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "모두 숫자 '3'을 가리키지만 표기 방식이 다릅니다. 0x33은 숫자 51의 16진수 표기이고, U+0033은 유니코드 코드 포인트, %33은 UTF-8 1바이트 0x33을 URL 퍼센트 인코딩으로 쓴 것입니다. &#51;과 &#x33;은 HTML 엔티티 표기입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "한글 '가'를 UTF-8로 바꾸면 왜 3바이트인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "UTF-8은 문자 번호(코드 포인트)의 크기에 따라 1~4바이트를 씁니다. '가'의 코드 포인트 U+AC00은 0x0800 이상 ~ 0xFFFF 이하 구간이라 3바이트로 인코딩되어 EA B0 80이 됩니다. 아스키 영문·숫자는 1바이트, 한글은 보통 3바이트, 이모지는 4바이트입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "한글 깨짐 현상은 왜 생기고 어떻게 해결하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "글자를 저장하거나 주고받을 때 사용한 인코딩(UTF-8, EUC-KR, CP949 등)과 읽는 쪽이 가정한 인코딩이 다르면 한글이 깨집니다. 파일은 UTF-8로 저장하고, HTML에는 <meta charset=\"UTF-8\">을 넣으며, 서버 응답 헤더와 데이터베이스 연결 문자셋도 UTF-8로 통일하면 대부분 해결됩니다. 자세한 내용은 유니코드·UTF-8 가이드를 참고하세요."
+        }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9677892204769800" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="아스키코드 변환기 홈">
+        <span class="logo-mark" aria-hidden="true">^_^</span>
+        <span class="logo-text">아스키코드 변환기<small>ASCII · Unicode Toolkit</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+        <a href="index.html" aria-current="page">변환기</a>
+        <a href="index.html#quick-tools">빠른 도구</a>
+        <a href="ascii-table.html">아스키 표</a>
+        <a href="symbols.html">특수문자</a>
+        <a href="guides/ascii-code-guide.html">가이드</a>
+        <a href="about.html">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="hero-badge"><span class="dot"></span>무료 · 로그인 없음 · 입력 내용 서버 전송 없음</span>
+      <h1>아스키코드 변환기 · <span class="grad">유니코드 실시간 변환</span></h1>
+      <p class="lead">무료 아스키코드 변환기로 글자를 숫자와 코드로 바로 바꾸고, 아래에서 공백 복사·글자수 세기·사진 문자그림·깨진 주소 복구까지 한 번에 쓸 수 있어요. 문자를 넣으면 아스키코드 10진수·16진수와 유니코드, UTF-8 바이트가 입력 즉시 나오고, 코드를 넣으면 다시 글자로 되돌려 줘요.</p>
+    </div>
+  </section>
+
+  <main id="main">
+    <div class="container">
+      <!-- ================= 변환기 ================= -->
+      <section class="section" style="padding-top: 8px;" aria-label="문자·코드 변환기">
+        <div class="tool-card">
+          <div class="tabs" role="tablist" aria-label="변환 방향 선택">
+            <button class="tab-btn" id="tab-char" type="button" role="tab" aria-selected="true" aria-controls="panel-char" tabindex="0">
+              <span class="tab-ic">가 → 51</span>문자 → 코드
+            </button>
+            <button class="tab-btn" id="tab-code" type="button" role="tab" aria-selected="false" aria-controls="panel-code" tabindex="-1">
+              <span class="tab-ic">51 → 가</span>코드 → 문자
+            </button>
+          </div>
+
+          <!-- 문자 → 코드 -->
+          <div class="tab-panel" id="panel-char" role="tabpanel" aria-labelledby="tab-char">
+            <label class="field-label" for="charInput">변환할 문자나 문자열을 입력하세요</label>
+            <div class="input-wrap">
+              <input class="text-input" id="charInput" type="text" value="3" placeholder="예: 3, A, 가, @, 😀" autocomplete="off" autocapitalize="off" spellcheck="false">
+              <button class="input-clear" id="charClear" type="button" aria-label="입력 내용 지우기">✕</button>
+            </div>
+            <div class="input-meta">
+              <span class="char-count" id="charCount">글자 수: 1자</span>
+              <span>입력 즉시 변환 · 최대 100자까지 자세히 표시</span>
+            </div>
+            <div class="chips">
+              <span class="chips-label">예시</span>
+              <button type="button" class="chip" data-char="3">3</button>
+              <button type="button" class="chip" data-char="A">A</button>
+              <button type="button" class="chip" data-char="가">가</button>
+              <button type="button" class="chip" data-char="@">@</button>
+              <button type="button" class="chip" data-char="😀">😀</button>
+              <button type="button" class="chip" data-char="Hello">Hello</button>
+              <button type="button" class="chip" data-char="한글">한글</button>
+            </div>
+
+            <div class="result-head">
+              <h2>변환 결과</h2>
+              <span class="hint">복사 버튼을 누르면 값이 클립보드에 복사됩니다.</span>
+            </div>
+            <div class="summary-card" id="stringSummary" hidden></div>
+            <div id="charResults"></div>
+          </div>
+
+          <!-- 코드 → 문자 -->
+          <div class="tab-panel" id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden>
+            <label class="field-label" for="codeInput">문자로 되돌릴 코드를 입력하세요</label>
+            <div class="input-wrap">
+              <textarea class="code-textarea" id="codeInput" placeholder="예: 51, 0x33, U+0033, \u0033, %33, &amp;#51; …" spellcheck="false" autocapitalize="off" autocomplete="off">51</textarea>
+              <button class="input-clear" id="codeClear" type="button" aria-label="입력 내용 지우기" style="top: 26px;">✕</button>
+            </div>
+            <div class="input-meta">
+              <span>여러 코드는 공백·쉼표로 구분하세요. 16진 바이트 묶음(예: 48 65 6C 6C 6F → Hello, EA B0 80 → 가)도 UTF-8로 해석합니다.</span>
+            </div>
+            <div class="chips">
+              <span class="chips-label">예시</span>
+              <button type="button" class="chip" data-code="51">51</button>
+              <button type="button" class="chip" data-code="0x33">0x33</button>
+              <button type="button" class="chip" data-code="U+0033">U+0033</button>
+              <button type="button" class="chip" data-code="\u0033">\u0033</button>
+              <button type="button" class="chip" data-code="\0033">\0033</button>
+              <button type="button" class="chip" data-code="%33">%33</button>
+              <button type="button" class="chip" data-code="&amp;#51;">&amp;#51;</button>
+              <button type="button" class="chip" data-code="&amp;#x33;">&amp;#x33;</button>
+              <button type="button" class="chip" data-code="0b00110011">0b00110011</button>
+              <button type="button" class="chip" data-code="0o63">0o63</button>
+              <button type="button" class="chip" data-code="%EA%B0%80">%EA%B0%80</button>
+              <button type="button" class="chip" data-code="EA B0 80">EA B0 80</button>
+              <button type="button" class="chip" data-code="48 65 6C 6C 6F">48 65 6C 6C 6F</button>
+            </div>
+
+            <div class="result-head">
+              <h2>변환 결과</h2>
+              <span class="hint">형식을 자동으로 판별해 문자로 복원합니다.</span>
+            </div>
+            <div class="decoded-box">
+              <div class="decoded-output" id="decodedOutput"></div>
+              <div id="decodedCopyHolder"></div>
+            </div>
+            <div class="token-list" id="tokenList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 급할 때 바로 쓰는 도구 ================= -->
+      <section class="section" id="quick-tools" aria-label="급할 때 바로 쓰는 도구">
+        <div class="section-head">
+          <h2>급할 때 바로 쓰는 실전 도구</h2>
+          <p>카톡·인스타·게임 닉네임에 바로 쓰는 공백문자와 특수문자부터 글자수 세기, 이모지, 사진 문자그림, 깨진 주소·글자 복구까지 클릭 한 번에 이동하세요.</p>
+        </div>
+        <div class="quick-grid">
+          <a class="quick-card" href="blank.html">
+            <span class="quick-ic" aria-hidden="true">␣</span>
+            <div>
+              <h3>공백문자 · 투명 닉네임 복사</h3>
+              <p>인스타 줄바꿈 공백, 카톡 투명 닉네임, 보이지 않는 특수 공백을 버튼 한 번으로 복사하세요.</p>
+              <span class="more">공백문자 복사기 →</span>
+            </div>
+          </a>
+          <a class="quick-card" href="ascii-art.html">
+            <span class="quick-ic" aria-hidden="true" style="font-size:.8rem;">(^_^)</span>
+            <div>
+              <h3>사진을 문자로 그림 만들기 (아스키 아트)</h3>
+              <p>사진을 올리면 바로 문자 그림으로 바꿔 주고, 큰 글자 배너랑 고양이·하트 이모티콘 그림도 한 번에 복사돼요.</p>
+              <span class="more">문자 그림 만들기 →</span>
+            </div>
+          </a>
+          <a class="quick-card" href="guides/nickname-symbols.html">
+            <span class="quick-ic" aria-hidden="true">★♥</span>
+            <div>
+              <h3>예쁜 특수문자 · 화살표 · 이모지 복사</h3>
+              <p>게임 닉네임·SNS에 바로 쓰는 별·하트·왕관·체크·괄호·화살표·이모지를 클릭 한 번으로 복사하세요.</p>
+              <span class="more">닉네임 기호 모음 →</span>
+            </div>
+          </a>
+          <a class="quick-card" href="char-count.html">
+            <span class="quick-ic" aria-hidden="true">123</span>
+            <div>
+              <h3>글자수 세기 · 바이트 계산기</h3>
+              <p>자소서·블로그·문자 쓸 때 공백 포함·제외 글자수와 원고지 매수, UTF-8·한글 2바이트(EUC-KR)를 바로 계산해 줘요.</p>
+              <span class="more">글자수 세기 →</span>
+            </div>
+          </a>
+          <a class="quick-card" href="emoji.html">
+            <span class="quick-ic" aria-hidden="true">😀</span>
+            <div>
+              <h3>한글로 찾는 이모지 복사 사전</h3>
+              <p>하트·불·강아지·체크처럼 한글로 검색해서 400여 개 이모지를 바로 복사하고, 여러 개 조합해 한 번에 가져갈 수 있어요.</p>
+              <span class="more">이모지 사전 →</span>
+            </div>
+          </a>
+          <a class="quick-card" href="url-encode.html">
+            <span class="quick-ic" aria-hidden="true">%ED</span>
+            <div>
+              <h3>%로 깨진 인터넷 주소 한글로 되돌리기 (URL 변환)</h3>
+              <p><code class="inline-code">%ED%95%9C%EA%B8%80</code>처럼 외계어로 깨져 보이는 링크 주소를 원래 한글로 바로 풀어 줘요.</p>
+              <span class="more">URL 변환기 →</span>
+            </div>
+          </a>
+          <a class="quick-card" href="guides/korean-encoding-fix.html">
+            <span class="quick-ic" aria-hidden="true">Ã­</span>
+            <div>
+              <h3>엑셀 · 문서 한글 깨짐(외계어) 복구 가이드</h3>
+              <p>엑셀 CSV나 문서 열었을 때 <code class="inline-code">Ã­Â•Âœ</code>처럼 글자가 깨지는 이유와 바로 복구하는 방법을 알려드려요.</p>
+              <span class="more">한글 깨짐 가이드 →</span>
+            </div>
+          </a>
+          <a class="quick-card" href="html-entities.html">
+            <span class="quick-ic" aria-hidden="true">&amp;</span>
+            <div>
+              <h3>웹 · 블로그 특수기호 코드표 (HTML 엔티티)</h3>
+              <p><code class="inline-code">&amp;nbsp;</code> <code class="inline-code">&amp;lt;</code> <code class="inline-code">&amp;amp;</code>처럼 웹이나 블로그 HTML에 쓰는 기호 코드를 검색해서 클릭 한 번에 복사하세요.</p>
+              <span class="more">HTML 엔티티 표 →</span>
+            </div>
+          </a>
+          <a class="quick-card" href="guides/control-characters.html">
+            <span class="quick-ic" aria-hidden="true">\r\n</span>
+            <div>
+              <h3>엔터 · 탭 · 줄바꿈 코드 정리 (제어문자)</h3>
+              <p>윈도우·맥·리눅스 간 문서 옮길 때 줄바꿈이나 탭이 어긋나는 이유와 한 번에 고치는 변환기예요.</p>
+              <span class="more">제어문자 가이드 →</span>
+            </div>
+          </a>
+          <a class="quick-card" href="base-convert.html">
+            <span class="quick-ic" aria-hidden="true" style="font-size:.86rem;">0xFF</span>
+            <div>
+              <h3>2·8·10·16진수 · Base64 변환기</h3>
+              <p>숫자만 넣으면 2진수부터 16진수까지 한꺼번에 바뀌고, 한글도 안 깨지는 Base64 인코딩·디코딩까지 바로 돼요.</p>
+              <span class="more">진수·Base64 변환기 →</span>
+            </div>
+          </a>
+        </div>
+        <div class="quick-strip" aria-label="자주 쓰는 공백과 기호 바로 복사">
+          <span class="strip-label">바로 복사:</span>
+          <button type="button" class="quick-chip" data-copy="&#x3164;" data-name="한글 채움 문자(투명 닉네임)"><span class="qc-glyph">␣</span><span class="qc-name">한글 채움</span></button>
+          <button type="button" class="quick-chip" data-copy="&#x2800;" data-name="점자 공백(인스타 줄바꿈)"><span class="qc-glyph">␣</span><span class="qc-name">점자 공백</span></button>
+          <button type="button" class="quick-chip" data-copy="&#x200B;" data-name="제로폭 공백"><span class="qc-glyph">␣</span><span class="qc-name">제로폭 공백</span></button>
+          <button type="button" class="quick-chip" data-copy="&#x2605;" data-name="별(★)"><span class="qc-glyph">★</span><span class="qc-name">별</span></button>
+          <button type="button" class="quick-chip" data-copy="&#x2192;" data-name="화살표(→)"><span class="qc-glyph">→</span><span class="qc-name">화살표</span></button>
+          <button type="button" class="quick-chip" data-copy="&#x2665;" data-name="하트(♥)"><span class="qc-glyph">♥</span><span class="qc-name">하트</span></button>
+          <button type="button" class="quick-chip" data-copy="&#x2713;" data-name="체크(✓)"><span class="qc-glyph">✓</span><span class="qc-name">체크</span></button>
+          <button type="button" class="quick-chip" data-copy="&#x1F525;" data-name="불 이모지(🔥)"><span class="qc-glyph">🔥</span><span class="qc-name">불 이모지</span></button>
+          <a class="quick-chip" href="ascii-art.html"><span class="qc-glyph">(^_^)</span><span class="qc-name">아스키 아트</span></a>
+          <a class="quick-chip" href="char-count.html"><span class="qc-glyph">123</span><span class="qc-name">글자수 세기</span></a>
+          <a class="quick-chip" href="emoji.html"><span class="qc-glyph">😀</span><span class="qc-name">이모지 검색</span></a>
+          <a class="quick-chip" href="base-convert.html"><span class="qc-glyph">0xFF</span><span class="qc-name">진수·Base64</span></a>
+          <a class="quick-chip" href="guides/nickname-symbols.html"><span class="qc-name">더 많은 기호 →</span></a>
+        </div>
+      </section>
+
+      <!-- ================= 바로가기 카드 ================= -->
+      <section class="section" aria-label="주요 도구">
+        <div class="feature-grid">
+          <a class="feature-card" href="ascii-table.html">
+            <span class="feature-ic" aria-hidden="true">0~127</span>
+            <h3>아스키코드 전체 표</h3>
+            <p>0부터 127까지 128개 코드를 10진수·16진수·8진수·2진수·문자·설명으로 한눈에 보고, 분류 필터와 검색으로 찾아 클릭 한 번에 복사하세요.</p>
+            <span class="more">전체 코드표 보기 →</span>
+          </a>
+          <a class="feature-card" href="symbols.html">
+            <span class="feature-ic" aria-hidden="true">①→</span>
+            <h3>특수문자·기호 모음</h3>
+            <p>원문자, 로마숫자, 화살표, 수학·단위 기호, 체크·별표, 문장부호, 통화 기호 590여 개를 클릭으로 복사합니다. HTML 엔티티·유니코드 표기로도 복사할 수 있어요.</p>
+            <span class="more">특수문자 모음 보기 →</span>
+          </a>
+          <a class="feature-card" href="guides/unicode-utf8-guide.html">
+            <span class="feature-ic" aria-hidden="true">UTF</span>
+            <h3>한글 깨짐 해결 가이드</h3>
+            <p>유니코드와 UTF-8의 차이, EUC-KR/CP949 혼동으로 생기는 한글 깨짐의 원인과 해결법을 실무 예시와 함께 정리했습니다.</p>
+            <span class="more">가이드 읽기 →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ================= 가이드 ================= -->
+      <section class="section" id="guides" aria-label="학습 가이드">
+        <div class="section-head">
+          <h2>처음부터 이해하는 문자 인코딩 가이드</h2>
+          <p>도구만 쓰면 헷갈리는 아스키코드·유니코드·인코딩 개념을 실전 중심으로 풀어 쓴 글입니다.</p>
+        </div>
+        <div class="guide-grid">
+          <a class="guide-card" href="guides/ascii-code-guide.html">
+            <span class="guide-tag">기초</span>
+            <h3>아스키코드(ASCII) 완벽 정리 — 원리부터 128개 코드 구성까지</h3>
+            <p>7비트로 128개 문자를 담는 방식, 제어문자와 출력 가능 문자의 구분, 숫자 '0'(48)과 숫자 0의 차이, 대소문자 코드 차이 32의 의미를 설명합니다.</p>
+            <span class="more">읽어 보기 →</span>
+          </a>
+          <a class="guide-card" href="guides/unicode-utf8-guide.html">
+            <span class="guide-tag">핵심</span>
+            <h3>유니코드와 UTF-8의 차이, 그리고 한글 깨짐 해결법</h3>
+            <p>코드 포인트(U+)와 인코딩(UTF-8/UTF-16)은 다릅니다. 한글 '가'가 U+AC00이자 EA B0 80이 되는 과정과 파일·웹·DB에서 한글이 깨질 때 점검할 항목을 정리했습니다.</p>
+            <span class="more">읽어 보기 →</span>
+          </a>
+          <a class="guide-card" href="guides/url-encoding-html-entity-guide.html">
+            <span class="guide-tag">실전</span>
+            <h3>URL 인코딩(퍼센트 인코딩)과 HTML 엔티티 실전 정리</h3>
+            <p>공백이 %20이 되는 이유, 한글 검색어가 %EA%B0%80처럼 바뀌는 원리, &amp;lt; &amp;amp; &amp;nbsp; 같은 HTML 엔티티의 종류와 안전하게 쓰는 법을 다룹니다.</p>
+            <span class="more">읽어 보기 →</span>
+          </a>
+          <a class="guide-card" href="guides/escape-characters-guide.html">
+            <span class="guide-tag">정리</span>
+            <h3>프로그래밍 이스케이프 문자 총정리 (\n, \u, \x, %d…)</h3>
+            <p>줄바꿈 \n과 \r의 차이, 자바스크립트·파이썬·C·CSS·정규식에서 쓰는 이스케이프 표기법을 한 표로 비교하고 자주 하는 실수를 짚어 드립니다.</p>
+            <span class="more">읽어 보기 →</span>
+          </a>
+          <a class="guide-card" href="guides/control-characters.html">
+            <span class="guide-tag">실전</span>
+            <h3>엔터(CR/LF)·탭·스페이스·ESC 제어문자 완벽 정리</h3>
+            <p>ASCII 0~31·127 제어문자 표(CR 13, LF 10, TAB 9, NUL 0, ESC 27, DEL 127)와 CRLF vs LF, 윈도우·맥·리눅스 줄바꿈 해결법을 변환 도구와 함께 정리했습니다.</p>
+            <span class="more">읽어 보기 →</span>
+          </a>
+          <a class="guide-card" href="guides/korean-encoding-fix.html">
+            <span class="guide-tag">실전</span>
+            <h3>UTF-8·EUC-KR 한글 깨짐 해결 가이드 (CSV·모지바케)</h3>
+            <p>엑셀 CSV 한글 깨짐(UTF-8 BOM) 해결법과 Ã­Â•Âœ처럼 이중 인코딩된 글자의 원인·복구 도구, UTF-8/EUC-KR/CP949를 코드로 구분하는 법을 다룹니다.</p>
+            <span class="more">읽어 보기 →</span>
+          </a>
+          <a class="guide-card" href="guides/nickname-symbols.html">
+            <span class="guide-tag">꾸미기</span>
+            <h3>게임 닉네임·SNS 꾸미기 특수문자 모음</h3>
+            <p>별·하트·왕관·체크·괄호【】『』·구분선·화살표·이모지를 원클릭 복사하고, 닉네임 조합과 유니코드 폰트 변환, 네모(□) 깨짐 예방법을 확인하세요.</p>
+            <span class="more">기호 모음 보기 →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ================= 자주 쓰는 아스키 코드 ================= -->
+      <section class="section" aria-label="자주 쓰는 아스키코드">
+        <div class="section-head">
+          <h2>자주 쓰는 아스키코드 한눈에 보기</h2>
+          <p>프로그래밍·문서 작업에서 가장 많이 찾는 코드만 모았습니다. 전체 128개는 <a href="ascii-table.html">아스키코드 전체 표</a>에서 확인하세요.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">문자</th>
+                <th scope="col">10진수</th>
+                <th scope="col">16진수</th>
+                <th scope="col">2진수</th>
+                <th scope="col">설명</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="ascii-char">A</span></td><td class="mono">65</td><td class="mono">0x41</td><td class="mono">01000001</td><td>영문 대문자 A (소문자 a보다 32 작음)</td></tr>
+              <tr><td><span class="ascii-char">Z</span></td><td class="mono">90</td><td class="mono">0x5A</td><td class="mono">01011010</td><td>영문 대문자 Z</td></tr>
+              <tr><td><span class="ascii-char">a</span></td><td class="mono">97</td><td class="mono">0x61</td><td class="mono">01100001</td><td>영문 소문자 a (대문자 A + 32)</td></tr>
+              <tr><td><span class="ascii-char">z</span></td><td class="mono">122</td><td class="mono">0x7A</td><td class="mono">01111010</td><td>영문 소문자 z</td></tr>
+              <tr><td><span class="ascii-char">0</span></td><td class="mono">48</td><td class="mono">0x30</td><td class="mono">00110000</td><td>숫자 문자 '0' (정수 0과 다름)</td></tr>
+              <tr><td><span class="ascii-char">9</span></td><td class="mono">57</td><td class="mono">0x39</td><td class="mono">00111001</td><td>숫자 문자 '9'</td></tr>
+              <tr><td><span class="ascii-char space">공백</span></td><td class="mono">32</td><td class="mono">0x20</td><td class="mono">00100000</td><td>공백(스페이스, SP)</td></tr>
+              <tr><td><span class="ascii-char">@</span></td><td class="mono">64</td><td class="mono">0x40</td><td class="mono">01000000</td><td>골뱅이(@), 대문자 A 바로 앞</td></tr>
+              <tr><td><span class="ascii-char">!</span></td><td class="mono">33</td><td class="mono">0x21</td><td class="mono">00100001</td><td>느낌표, 출력 가능한 가장 첫 문자</td></tr>
+              <tr><td><span class="ascii-char">~</span></td><td class="mono">126</td><td class="mono">0x7E</td><td class="mono">01111110</td><td>물결표, 출력 가능한 마지막 문자</td></tr>
+              <tr><td><span class="ascii-char ctrl">LF</span></td><td class="mono">10</td><td class="mono">0x0A</td><td class="mono">00001010</td><td>줄바꿈 (\n, Line Feed)</td></tr>
+              <tr><td><span class="ascii-char ctrl">CR</span></td><td class="mono">13</td><td class="mono">0x0D</td><td class="mono">00001101</td><td>캐리지 리턴 (\r)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= FAQ ================= -->
+      <section class="section" aria-label="자주 묻는 질문">
+        <div class="section-head">
+          <h2>자주 묻는 질문 (FAQ)</h2>
+          <p>아스키코드 변환기·아스키코드표 사이트를 쓰기 전에 많이 묻는 질문 6가지를 모았습니다.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>아스키코드 변환은 어떻게 하나요?</summary>
+            <div class="faq-a"><p>위 아스키코드 변환기의 '문자 → 코드' 탭에 텍스트를 입력하면 아스키코드 10진수·16진수·8진수·2진수, 유니코드(U+), UTF-8 바이트가 실시간으로 나옵니다. '코드 → 문자' 탭에서는 51, 0x33, U+0033 같은 코드를 다시 문자로 되돌릴 수 있습니다. 이 아스키코드 변환 사이트는 로그인 없이 무료로 쓸 수 있고, 텍스트 아스키 변환 결과를 클릭 한 번에 복사할 수 있습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>아스키코드와 유니코드는 무엇이 다른가요?</summary>
+            <div class="faq-a"><p>아스키코드(ASCII)는 0~127까지 7비트로 영문 알파벳, 숫자, 기본 기호, 제어문자만 표현하는 오래된 표준입니다. 유니코드(Unicode)는 한글·한자·이모지까지 전 세계 문자에 고유한 번호(코드 포인트, U+XXXX)를 부여한 문자 집합입니다. 예를 들어 '가'는 아스키코드로는 표현할 수 없고, 유니코드로는 U+AC00이며 UTF-8로 저장하면 3바이트 EA B0 80이 됩니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>입력한 내용이 서버로 전송되나요?</summary>
+            <div class="faq-a"><p>아니요. 이 아스키코드 변환 사이트의 모든 변환은 방문자의 브라우저 안에서 JavaScript로만 처리됩니다. 입력한 문자나 코드가 서버로 보내지지 않으며, 로그인이나 데이터베이스도 사용하지 않습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>0x33, U+0033, %33은 모두 같은 값인가요?</summary>
+            <div class="faq-a"><p>모두 숫자 '3'을 가리키지만 표기 방식이 다릅니다. 0x33은 숫자 51의 16진수 표기이고, U+0033은 유니코드 코드 포인트, %33은 UTF-8 1바이트 0x33을 URL 퍼센트 인코딩으로 쓴 것입니다. &amp;#51;과 &amp;#x33;은 HTML 엔티티 표기입니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>한글 '가'를 UTF-8로 바꾸면 왜 3바이트인가요?</summary>
+            <div class="faq-a"><p>UTF-8은 문자 번호(코드 포인트)의 크기에 따라 1~4바이트를 씁니다. '가'의 코드 포인트 U+AC00은 0x0800 이상 ~ 0xFFFF 이하 구간이라 3바이트로 인코딩되어 EA B0 80이 됩니다. 아스키 영문·숫자는 1바이트, 한글은 보통 3바이트, 이모지는 4바이트입니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>한글 깨짐 현상은 왜 생기고 어떻게 해결하나요?</summary>
+            <div class="faq-a"><p>글자를 저장하거나 주고받을 때 사용한 인코딩(UTF-8, EUC-KR, CP949 등)과 읽는 쪽이 가정한 인코딩이 다르면 한글이 깨집니다. 파일은 UTF-8로 저장하고, HTML에는 &lt;meta charset="UTF-8"&gt;을 넣으며, 서버 응답 헤더와 데이터베이스 연결 문자셋도 UTF-8로 통일하면 대부분 해결됩니다. 자세한 내용은 <a href="guides/unicode-utf8-guide.html">유니코드·UTF-8 가이드</a>를 참고하세요.</p></div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">^_^</span>
+            <span class="logo-text">아스키코드 변환기<small>ASCII · Unicode Toolkit</small></span>
+          </a>
+          <p>무료 아스키코드 변환기로 텍스트를 아스키코드·유니코드·UTF-8·HTML 엔티티·URL 인코딩으로 브라우저에서 안전하게 변환합니다. 입력 내용은 서버로 전송되지 않습니다.</p>
+        </div>
+        <div class="footer-col">
+          <h4>도구</h4>
+          <ul>
+            <li><a href="index.html">문자 ↔ 코드 변환기</a></li>
+            <li><a href="ascii-table.html">아스키코드 전체 표</a></li>
+            <li><a href="symbols.html">특수문자 모음</a></li>
+            <li><a href="blank.html">공백문자·투명 닉네임 복사</a></li>
+            <li><a href="ascii-art.html">아스키 아트 만들기</a></li>
+            <li><a href="url-encode.html">URL 인코딩 변환기</a></li>
+            <li><a href="html-entities.html">HTML 엔티티 표</a></li>
+            <li><a href="char-count.html">글자수 세기·바이트 계산기</a></li>
+            <li><a href="emoji.html">한글 검색 이모지 복사</a></li>
+            <li><a href="base-convert.html">진수·Base64 변환기</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>가이드</h4>
+          <ul>
+            <li><a href="guides/ascii-code-guide.html">아스키코드 원리와 구성</a></li>
+            <li><a href="guides/unicode-utf8-guide.html">유니코드 vs UTF-8, 한글 깨짐</a></li>
+            <li><a href="guides/url-encoding-html-entity-guide.html">URL 인코딩과 HTML 엔티티</a></li>
+            <li><a href="guides/escape-characters-guide.html">이스케이프 문자 정리</a></li>
+            <li><a href="guides/control-characters.html">제어문자(CR·LF·TAB·ESC) 정리</a></li>
+            <li><a href="guides/korean-encoding-fix.html">한글 깨짐 해결 (CSV·EUC-KR)</a></li>
+            <li><a href="guides/nickname-symbols.html">게임 닉네임·SNS 꾸미기 기호</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>안내</h4>
+          <ul>
+            <li><a href="about.html">사이트 소개</a></li>
+            <li><a href="privacy.html">개인정보처리방침</a></li>
+            <li><a href="contact.html">문의하기</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="footerYear">2026</span> 아스키코드 변환기. 모든 변환은 브라우저에서 처리됩니다.</span>
+        <span>문의: dnflghdyd@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/visit-counter.js"></script>
+  <script src="js/converter.js"></script>
+  <script src="js/quick-tools.js"></script>
+</body>
+</html>

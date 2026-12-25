@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>URL 인코딩 · 디코딩 변환기 (%ED%95%9C%EA%B8%80 → 한글) - 아스키코드 변환기 | ascii.pe.kr</title>
+  <meta name="description" content="아스키코드 변환기 | %ED%95%9C%EA%B8%80 같은 퍼센트 인코딩 주소를 즉시 한글로 해독하고, 반대로 encodeURIComponent·encodeURI로 변환해 복사하세요. 문자별 UTF-8 바이트와 퍼센트 인코딩 내역, 자주 쓰는 URL 인코딩 표까지 한 번에 제공합니다.">
+  <meta name="keywords" content="URL 인코딩, URL 디코딩, 퍼센트 인코딩, 인코딩 변환기, 인코딩 디코딩, 한글 URL, encodeURIComponent, encodeURI, %ED%95%9C%EA%B8%80">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ascii.pe.kr/url-encode.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="URL 인코딩 · 디코딩 변환기 (%ED%95%9C%EA%B8%80 → 한글) - 아스키코드 변환기">
+  <meta property="og:site_name" content="아스키코드 변환기">
+  <meta property="og:description" content="퍼센트 인코딩 주소를 한글로 해독하고, encodeURIComponent·encodeURI로 변환해 원클릭으로 복사하세요.">
+  <meta property="og:url" content="https://ascii.pe.kr/url-encode.html">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/x-icon" sizes="any" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "URL 인코딩 · 디코딩 변환기",
+    "url": "https://ascii.pe.kr/url-encode.html",
+    "isPartOf": { "@type": "WebSite", "name": "아스키코드 변환기", "url": "https://ascii.pe.kr/" },
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "퍼센트 인코딩(URL 인코딩)을 한글로 해독하고 encodeURIComponent·encodeURI로 변환하는 무료 도구",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9677892204769800" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="아스키코드 변환기 홈">
+        <span class="logo-mark" aria-hidden="true">^_^</span>
+        <span class="logo-text">아스키코드 변환기<small>ASCII · Unicode Toolkit</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+        <a href="index.html">변환기</a>
+        <a href="index.html#quick-tools" aria-current="page">빠른 도구</a>
+        <a href="ascii-table.html">아스키 표</a>
+        <a href="symbols.html">특수문자</a>
+        <a href="guides/ascii-code-guide.html">가이드</a>
+        <a href="about.html">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="위치 경로">
+        <a href="index.html">홈</a><span class="sep">›</span><a href="index.html#quick-tools">빠른 도구</a><span class="sep">›</span><span>URL 인코딩 · 디코딩 변환기</span>
+      </nav>
+      <h1>URL 인코딩 · 디코딩 변환기</h1>
+      <p><code class="inline-code">%ED%95%9C%EA%B8%80</code> 같은 퍼센트 인코딩 주소를 <strong>즉시 한글로 해독</strong>하고, 반대로 한글·공백·특수문자를 <strong>encodeURIComponent</strong> 또는 <strong>encodeURI</strong> 방식으로 바꿔 주소에 바로 붙여 넣을 수 있게 해 줍니다. 입력한 내용은 브라우저에서만 처리되며 서버로 전송되지 않습니다.</p>
+    </div>
+  </section>
+
+  <main id="main">
+    <div class="container">
+      <!-- ================= 변환기 ================= -->
+      <section class="section" style="padding-top: 8px;" aria-label="URL 인코딩 디코딩 변환기">
+        <div class="tool-panel">
+          <div class="mode-group" role="group" aria-label="변환 방식 선택">
+            <span class="mode-label">변환 방식</span>
+            <button class="mode-btn" type="button" data-mode="component" aria-pressed="true">인코딩 (encodeURIComponent)</button>
+            <button class="mode-btn" type="button" data-mode="uri" aria-pressed="false">인코딩 (encodeURI)</button>
+            <button class="mode-btn" type="button" data-mode="decode" aria-pressed="false">디코딩 (퍼센트 → 글자)</button>
+            <button class="mode-btn" type="button" data-mode="decodeForm" aria-pressed="false">폼 디코딩 (+ → 공백)</button>
+          </div>
+
+          <label class="field-label" for="urlInput">변환할 주소나 문자열을 입력하세요</label>
+          <div class="test-box">
+            <textarea id="urlInput" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="예: https://ascii.pe.kr/검색?q=아스키 코드&amp;lang=ko">https://ascii.pe.kr/검색?q=아스키 코드&amp;lang=ko</textarea>
+          </div>
+
+          <div class="chips">
+            <span class="chips-label">예시</span>
+            <button type="button" class="chip url-chip" data-text="한글" data-mode="component">한글</button>
+            <button type="button" class="chip url-chip" data-text="아스키 코드" data-mode="component">아스키 코드</button>
+            <button type="button" class="chip url-chip" data-text="가" data-mode="component">가</button>
+            <button type="button" class="chip url-chip" data-text="😀" data-mode="component">😀</button>
+            <button type="button" class="chip url-chip" data-text="https://ascii.pe.kr/검색?q=아스키 코드&amp;lang=ko" data-mode="uri">전체 주소 (encodeURI)</button>
+            <button type="button" class="chip url-chip" data-text="%ED%95%9C%EA%B8%80" data-mode="decode">%ED%95%9C%EA%B8%80</button>
+            <button type="button" class="chip url-chip" data-text="%EC%95%88%EB%85%95%20%EC%84%B8%EC%83%81" data-mode="decode">%EC%95%88%EB%85%95%20%EC%84%B8%EC%83%81</button>
+            <button type="button" class="chip url-chip" data-text="%EC%95%88%EB%85%95+%EC%84%B8%EC%83%81%3D%ED%95%9C%EA%B8%80" data-mode="decodeForm">검색 폼 (+ 포함)</button>
+            <button type="button" class="chip url-chip" data-text="a b+c&amp;d=e?f=1#top" data-mode="component">a b+c&amp;d=e?f=1#top</button>
+          </div>
+
+          <div class="result-head">
+            <h2>변환 결과</h2>
+            <span class="hint">입력 즉시 변환됩니다. 아래 버튼으로 복사하거나 결과를 다시 입력으로 보낼 수 있어요.</span>
+          </div>
+          <div id="urlNote" class="msg-note" hidden></div>
+          <div class="test-box">
+            <label class="field-label" for="urlOutput">결과</label>
+            <textarea id="urlOutput" class="result-textarea" readonly spellcheck="false" aria-label="변환 결과"></textarea>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="btn primary" id="urlCopyBtn">결과 복사</button>
+            <button type="button" class="btn" id="urlSwapBtn">결과를 입력으로 보내기 ⇄</button>
+            <button type="button" class="btn" id="urlClearBtn">입력 지우기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 문자별 내역 ================= -->
+      <section class="section" aria-label="문자별 인코딩 내역">
+        <div class="section-head">
+          <h2>문자별 유니코드 · UTF-8 바이트 · 퍼센트 인코딩 내역</h2>
+          <p>한글 한 글자가 UTF-8에서 3바이트가 되고, 그 바이트가 각각 <code class="inline-code">%XX</code>로 바뀌는 과정을 눈으로 확인하세요. (인코딩 모드에서는 입력값, 디코딩 모드에서는 해독된 글자 기준)</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table ent-table" style="min-width: 560px;">
+            <thead>
+              <tr><th scope="col">문자</th><th scope="col">유니코드</th><th scope="col">UTF-8 바이트</th><th scope="col">퍼센트 인코딩</th></tr>
+            </thead>
+            <tbody id="urlBreakBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= 자주 보는 값 ================= -->
+      <section class="section" aria-label="자주 보는 퍼센트 인코딩 표">
+        <div class="section-head">
+          <h2>자주 보는 퍼센트 인코딩 한눈에 보기</h2>
+          <p>표 안의 코드를 <strong>클릭하면 바로 복사</strong>됩니다. 한글 한 글자는 보통 <code class="inline-code">%XX%XX%XX</code> 세 덩어리로 표시됩니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th scope="col">퍼센트 인코딩</th><th scope="col">원래 문자</th><th scope="col">설명</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><button type="button" class="copy-cell mono" data-copy="%20">%20</button></td><td>공백 (스페이스)</td><td>주소 경로·값에서 공백을 나타냅니다. 검색어 폼에서는 <code>+</code>로 표시되기도 합니다.</td></tr>
+              <tr><td><button type="button" class="copy-cell mono" data-copy="%2B">%2B</button></td><td>+</td><td>더하기 기호. 폼 인코딩에서 공백으로 해석되므로 실제 +는 %2B로 씁니다.</td></tr>
+              <tr><td><button type="button" class="copy-cell mono" data-copy="%2F">%2F</button></td><td>/</td><td>경로 구분자. 값 안에 슬래시를 넣을 때 인코딩합니다.</td></tr>
+              <tr><td><button type="button" class="copy-cell mono" data-copy="%3F">%3F</button></td><td>?</td><td>쿼리 시작 구분자</td></tr>
+              <tr><td><button type="button" class="copy-cell mono" data-copy="%26">%26</button></td><td>&amp;</td><td>쿼리 매개변수 구분자. 값 안의 &amp;는 반드시 인코딩해야 합니다.</td></tr>
+              <tr><td><button type="button" class="copy-cell mono" data-copy="%3D">%3D</button></td><td>=</td><td>매개변수 이름과 값 사이 구분자</td></tr>
+              <tr><td><button type="button" class="copy-cell mono" data-copy="%23">%23</button></td><td>#</td><td>앵커(프래그먼트) 시작 구분자</td></tr>
+              <tr><td><button type="button" class="copy-cell mono" data-copy="%25">%25</button></td><td>%</td><td>퍼센트 기호 자체. 이미 인코딩된 값을 또 인코딩하면 %25ED%2595...처럼 이중 인코딩됩니다.</td></tr>
+              <tr><td><button type="button" class="copy-cell mono" data-copy="%0A">%0A</button></td><td>줄바꿈 (LF)</td><td>개행 문자. %0D는 캐리지 리턴(CR)입니다.</td></tr>
+              <tr><td><button type="button" class="copy-cell mono" data-copy="%09">%09</button></td><td>탭 (TAB)</td><td>가로 탭</td></tr>
+              <tr><td><button type="button" class="copy-cell mono" data-copy="%EA%B0%80">%EA%B0%80</button></td><td>가</td><td>UTF-8 EA B0 80 (U+AC00) 3바이트</td></tr>
+              <tr><td><button type="button" class="copy-cell mono" data-copy="%ED%95%9C">%ED%95%9C</button></td><td>한</td><td>UTF-8 ED 95 9C (U+D55C) 3바이트</td></tr>
+              <tr><td><button type="button" class="copy-cell mono" data-copy="%EA%B8%80">%EA%B8%80</button></td><td>글</td><td>UTF-8 EA B8 80 (U+AE00) 3바이트</td></tr>
+              <tr><td><button type="button" class="copy-cell mono" data-copy="%ED%95%9C%EA%B8%80">%ED%95%9C%EA%B8%80</button></td><td>한글</td><td>한(3바이트) + 글(3바이트) = 6바이트</td></tr>
+              <tr><td><button type="button" class="copy-cell mono" data-copy="%EC%95%88%EB%85%95">%EC%95%88%EB%85%95</button></td><td>안녕</td><td>자주 쓰는 인사말</td></tr>
+              <tr><td><button type="button" class="copy-cell mono" data-copy="%F0%9F%98%80">%F0%9F%98%80</button></td><td>😀</td><td>이모지는 UTF-8 4바이트(U+1F600)입니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= 실전 활용 ================= -->
+      <section class="section" aria-label="URL 인코딩 실전 활용">
+        <div class="section-head">
+          <h2>실전에서 이렇게 씁니다</h2>
+          <p>검색창·주소·API 호출·SNS 공유 링크에서 URL 인코딩이 필요한 순간과 자주 하는 실수를 정리했습니다.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card" style="cursor: default;">
+            <span class="feature-ic" aria-hidden="true">값</span>
+            <h3>검색어·경로 조각은 encodeURIComponent</h3>
+            <p>네이버·구글 검색 주소를 만들 때 <code class="inline-code">https://search.naver.com/search.naver?query=</code> 뒤에 검색어를 <strong>encodeURIComponent</strong>로 바꿔 붙입니다. 검색어 안에 <code class="inline-code">&amp;</code>나 <code class="inline-code">=</code>가 있어도 매개변수가 깨지지 않습니다.</p>
+          </div>
+          <div class="feature-card" style="cursor: default;">
+            <span class="feature-ic" aria-hidden="true">URL</span>
+            <h3>전체 주소는 encodeURI</h3>
+            <p>주소 전체를 통째로 인코딩할 때는 <strong>encodeURI</strong>를 씁니다. <code class="inline-code">https://</code>, <code class="inline-code">/</code>, <code class="inline-code">?</code>, <code class="inline-code">&amp;</code>, <code class="inline-code">=</code>는 주소 구조를 위해 그대로 두고 공백과 한글만 <code class="inline-code">%XX</code>로 바꿉니다.</p>
+          </div>
+          <div class="feature-card" style="cursor: default;">
+            <span class="feature-ic" aria-hidden="true">JS</span>
+            <h3>받은 주소를 해독할 때</h3>
+            <p>주소의 쿼리 값은 <code class="inline-code">new URLSearchParams(location.search).get("q")</code>로 꺼내면 자동으로 해독됩니다. 문자열만 있다면 <code class="inline-code">decodeURIComponent()</code>를 쓰고, 검색 폼 형식의 <code class="inline-code">+</code>가 섞여 있으면 <code class="inline-code">+</code>를 공백으로 바꾼 뒤 해독하세요.</p>
+          </div>
+        </div>
+        <div class="callout warn" style="margin-top:18px;">
+          <strong>이중 인코딩 주의:</strong> 이미 <code class="inline-code">%ED%95%9C</code>으로 바뀐 문자열을 한 번 더 인코딩하면 <code class="inline-code">%25ED%2595%259C</code>이 됩니다. 이런 주소는 해독해도 <code class="inline-code">%ED%95%9C</code>이 나와 한글이 안 보입니다. 디코딩을 한 번 더 하거나, 인코딩 전에 이미 인코딩된 값인지 확인하세요.
+        </div>
+        <div class="callout tip">
+          <strong>팁:</strong> 한글 '가'가 왜 <code class="inline-code">%EA%B0%80</code>가 되는지 원리가 궁금하다면 <a href="guides/url-encoding-html-entity-guide.html">URL 인코딩과 HTML 엔티티 실전 정리</a>와 <a href="guides/unicode-utf8-guide.html">유니코드 vs UTF-8 가이드</a>를 참고하세요.
+        </div>
+      </section>
+
+      <!-- ================= FAQ ================= -->
+      <section class="section" aria-label="자주 묻는 질문">
+        <div class="section-head">
+          <h2>자주 묻는 질문 (FAQ)</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>%ED%95%9C%EA%B8%80은 무슨 글자인가요?</summary>
+            <div class="faq-a"><p>한글 '한글'의 UTF-8 바이트 <code class="inline-code">ED 95 9C EA B8 80</code>을 퍼센트 인코딩한 값입니다. '한' = <code class="inline-code">%ED%95%9C</code>, '글' = <code class="inline-code">%EA%B8%80</code>이며, 위 변환기에 넣고 <strong>디코딩</strong>을 누르면 바로 <code class="inline-code">한글</code>로 바뀝니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>encodeURIComponent와 encodeURI는 무엇이 다른가요?</summary>
+            <div class="faq-a"><p><strong>encodeURIComponent</strong>는 주소 구조를 만드는 모든 예약 문자(<code class="inline-code">/ ? &amp; = : #</code> 등)를 인코딩해 "매개변수 값 하나"로 만들어 줍니다. <strong>encodeURI</strong>는 이런 구분자는 남겨 두고 전체 주소에서 공백·한글·위험 문자만 인코딩합니다. 검색어를 조립할 때는 encodeURIComponent, 완성된 주소 하나를 통째로 다룰 때는 encodeURI를 쓰세요.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>공백이 %20이 아니라 +로 보이는 이유는?</summary>
+            <div class="faq-a"><p>HTML 검색 폼이 전송하는 <code class="inline-code">application/x-www-form-urlencoded</code> 형식에서는 공백을 <code class="inline-code">+</code>로 적는 관례가 있습니다. 이 주소를 해독할 때는 <code class="inline-code">+</code>를 공백으로 바꿔야 하므로 위의 <strong>폼 디코딩 (+ → 공백)</strong> 모드를 사용하세요. 일반 경로에서는 공백이 <code class="inline-code">%20</code>입니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>한글은 왜 글자 하나에 %XX가 세 개나 붙나요?</summary>
+            <div class="faq-a"><p>UTF-8에서 한글은 3바이트로 저장됩니다. 예를 들어 '가'(U+AC00)는 <code class="inline-code">EA B0 80</code>이고, 바이트마다 <code class="inline-code">%</code>와 16진수 두 자리를 붙여 <code class="inline-code">%EA%B0%80</code>가 됩니다. 영문·숫자는 1바이트라 <code class="inline-code">A</code>처럼 그대로 남고, 이모지는 4바이트라 <code class="inline-code">%XX</code>가 네 개 붙습니다.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <div class="cta-card">
+        <div>
+          <h3>HTML에서 &amp;lt; &amp;amp; &amp;nbsp; 같은 엔티티도 찾고 싶다면</h3>
+          <p>웹개발·블로그에 자주 쓰는 HTML 특수문자 엔티티를 이름·숫자 코드·실제 문자로 검색하고 클릭 복사하세요.</p>
+        </div>
+        <a class="cta-btn" href="html-entities.html">HTML 엔티티 표 보기 →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">^_^</span>
+            <span class="logo-text">아스키코드 변환기<small>ASCII · Unicode Toolkit</small></span>
+          </a>
+          <p>문자와 코드를 오가는 가장 빠른 방법. 아스키코드·유니코드·UTF-8·HTML 엔티티·URL 인코딩을 브라우저에서 안전하게 변환합니다. 입력 내용은 서버로 전송되지 않습니다.</p>
+        </div>
+        <div class="footer-col">
+          <h4>도구</h4>
+          <ul>
+            <li><a href="index.html">문자 ↔ 코드 변환기</a></li>
+            <li><a href="ascii-table.html">아스키코드 전체 표</a></li>
+            <li><a href="symbols.html">특수문자 모음</a></li>
+            <li><a href="blank.html">공백문자·투명 닉네임 복사</a></li>
+            <li><a href="ascii-art.html">아스키 아트 만들기</a></li>
+            <li><a href="url-encode.html">URL 인코딩 변환기</a></li>
+            <li><a href="html-entities.html">HTML 엔티티 표</a></li>
+            <li><a href="char-count.html">글자수 세기·바이트 계산기</a></li>
+            <li><a href="emoji.html">한글 검색 이모지 복사</a></li>
+            <li><a href="base-convert.html">진수·Base64 변환기</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>가이드</h4>
+          <ul>
+            <li><a href="guides/ascii-code-guide.html">아스키코드 원리와 구성</a></li>
+            <li><a href="guides/unicode-utf8-guide.html">유니코드 vs UTF-8, 한글 깨짐</a></li>
+            <li><a href="guides/url-encoding-html-entity-guide.html">URL 인코딩과 HTML 엔티티</a></li>
+            <li><a href="guides/escape-characters-guide.html">이스케이프 문자 정리</a></li>
+            <li><a href="guides/control-characters.html">제어문자(CR·LF·TAB·ESC) 정리</a></li>
+            <li><a href="guides/korean-encoding-fix.html">한글 깨짐 해결 (CSV·EUC-KR)</a></li>
+            <li><a href="guides/nickname-symbols.html">게임 닉네임·SNS 꾸미기 기호</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>안내</h4>
+          <ul>
+            <li><a href="about.html">사이트 소개</a></li>
+            <li><a href="privacy.html">개인정보처리방침</a></li>
+            <li><a href="contact.html">문의하기</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="footerYear">2026</span> 아스키코드 변환기. 모든 변환은 브라우저에서 처리됩니다.</span>
+        <span>문의: dnflghdyd@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/visit-counter.js"></script>
+  <script src="js/url-encode.js"></script>
+</body>
+</html>

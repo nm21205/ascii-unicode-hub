@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>아스키코드(ASCII) 완벽 정리 — 원리부터 128개 코드 구성까지 - 아스키코드 변환기 | ascii.pe.kr</title>
+  <meta name="description" content="아스키코드 변환기 | 아스키코드(ASCII)가 무엇인지, 7비트 128개 문자가 어떻게 분류되는지, 숫자 '0'(48)과 대소문자 차이 32 같은 핵심 규칙, 제어문자와 확장 아스키(CP949·EUC-KR)까지 쉽게 설명합니다.">
+  <meta name="keywords" content="아스키코드, ASCII, 아스키코드 원리, 아스키코드 구성, 7비트, 제어문자, 확장 아스키, CP949">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ascii.pe.kr/guides/ascii-code-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="아스키코드(ASCII) 완벽 정리 — 원리부터 128개 코드 구성까지 - 아스키코드 변환기">
+  <meta property="og:site_name" content="아스키코드 변환기">
+  <meta property="og:description" content="7비트 128개 문자의 구조, 자주 쓰는 코드, 제어문자와 확장 아스키까지 한국어로 정리한 아스키코드 입문·실전 가이드.">
+  <meta property="og:url" content="https://ascii.pe.kr/guides/ascii-code-guide.html">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/x-icon" sizes="any" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9677892204769800" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo" aria-label="아스키코드 변환기 홈">
+        <span class="logo-mark" aria-hidden="true">^_^</span>
+        <span class="logo-text">아스키코드 변환기<small>ASCII · Unicode Toolkit</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+        <a href="../index.html">변환기</a>
+        <a href="../index.html#quick-tools">빠른 도구</a>
+        <a href="../ascii-table.html">아스키 표</a>
+        <a href="../symbols.html">특수문자</a>
+        <a href="ascii-code-guide.html" aria-current="page">가이드</a>
+        <a href="../about.html">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="article-wrap">
+      <nav class="breadcrumb" aria-label="위치 경로">
+        <a href="../index.html">홈</a><span class="sep">›</span><a href="../ascii-table.html">아스키 표</a><span class="sep">›</span><span>아스키코드 완벽 정리</span>
+      </nav>
+
+      <header class="article-head">
+        <span class="guide-tag">기초 가이드</span>
+        <h1>아스키코드(ASCII) 완벽 정리 — 원리부터 128개 코드 구성까지</h1>
+        <div class="article-meta">
+          <span>읽는 시간 약 7분</span>
+          <span>주제: ASCII · 제어문자 · 확장 아스키</span>
+          <span>업데이트: 2026. 12. 21.</span>
+        </div>
+      </header>
+
+      <article class="article-body">
+        <p>프로그래밍을 배우면 가장 먼저 만나는 코드표가 <strong>아스키코드(ASCII)</strong>입니다. 컴퓨터는 숫자만 이해하니 글자마다 번호를 붙여 두었고, 그 약속이 아스키코드입니다. 이 글에서는 아스키코드가 만들어진 배경부터 128개 코드의 구역별 구성, 외우지 않고 계산으로 찾는 방법, 제어문자와 확장 아스키의 함정까지 한 번에 정리합니다.</p>
+
+        <div class="toc" aria-label="목차">
+          <strong>이 글에서 다루는 내용</strong>
+          <ol>
+            <li><a href="#what-is-ascii">아스키코드란 무엇인가</a></li>
+            <li><a href="#structure">128개 코드의 다섯 구역</a></li>
+            <li><a href="#common-codes">자주 쓰는 아스키코드 값</a></li>
+            <li><a href="#calculation">외우지 않고 계산으로 찾는 법</a></li>
+            <li><a href="#control-chars">제어문자와 줄바꿈 이야기</a></li>
+            <li><a href="#extended-ascii">확장 아스키와 한글(CP949·EUC-KR)</a></li>
+            <li><a href="#tool">변환기로 직접 확인하기</a></li>
+          </ol>
+        </div>
+
+        <h2 id="what-is-ascii">1. 아스키코드란 무엇인가</h2>
+        <p><strong>ASCII</strong>는 <em>American Standard Code for Information Interchange</em>의 약자로, '미국 표준 정보 교환 코드' 정도로 옮길 수 있습니다. 1960년대 초 통신 장비와 컴퓨터 제조사마다 제각각이던 문자 코드를 하나로 통일하기 위해 만들어졌고, 1968년 ANSI 표준(X3.4)으로 자리 잡았습니다. 지금도 거의 모든 운영체제와 프로그래밍 언어가 아스키코드를 기본으로 깔고 갑니다.</p>
+        <p>아스키코드는 문자 하나를 <strong>0부터 127까지의 정수</strong>로 나타냅니다. 0~127은 2진수로 7비트(<code class="inline-code">0000000</code>~<code class="inline-code">1111111</code>)면 충분하므로 아스키는 <strong>7비트 코드</strong>입니다. 실제로는 8비트(1바이트) 안에 넣어 저장하는 경우가 많고, 남는 1비트는 패리티 검사(전송 오류 확인)나 제조사 확장 영역으로 쓰이기도 했습니다.</p>
+        <p>아스키가 담고 있는 것은 영문 알파벳 대문자·소문자 52개, 숫자 10개, 공백과 문장부호, 그리고 출력에 직접 쓰이지 않는 제어문자입니다. <strong>한글·한자·이모지는 아스키코드에 없습니다.</strong> 한글을 표현하려면 유니코드나 EUC-KR 같은 다른 문자 집합이 필요합니다.</p>
+
+        <h2 id="structure">2. 128개 코드의 다섯 구역</h2>
+        <p>아스키코드 0~127은 무작위로 흩어져 있지 않고 의미 있는 구역으로 나뉩니다. 이 구역만 기억해도 코드표를 훨씬 빨리 읽을 수 있습니다.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>구분</th><th>10진수 범위</th><th>개수</th><th>내용</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="cat-badge ctrl">제어문자</span></td><td class="mono">0 ~ 31, 127</td><td>33</td><td>줄바꿈·탭·벨·이스케이프 등 화면에 보이지 않는 제어용 코드 (127은 DEL)</td></tr>
+              <tr><td><span class="cat-badge symbol">기호·공백</span></td><td class="mono">32 ~ 47</td><td>16</td><td>공백(32)부터 <code class="inline-code">/</code>(47): ! " # $ % &amp; ' ( ) * + , - . /</td></tr>
+              <tr><td><span class="cat-badge digit">숫자</span></td><td class="mono">48 ~ 57</td><td>10</td><td>문자 '0' ~ '9'</td></tr>
+              <tr><td><span class="cat-badge symbol">기호</span></td><td class="mono">58 ~ 64</td><td>7</td><td>: ; &lt; = &gt; ? @</td></tr>
+              <tr><td><span class="cat-badge upper">영문 대문자</span></td><td class="mono">65 ~ 90</td><td>26</td><td>'A'(65) ~ 'Z'(90)</td></tr>
+              <tr><td><span class="cat-badge symbol">기호</span></td><td class="mono">91 ~ 96</td><td>6</td><td>[ \ ] ^ _ `</td></tr>
+              <tr><td><span class="cat-badge lower">영문 소문자</span></td><td class="mono">97 ~ 122</td><td>26</td><td>'a'(97) ~ 'z'(122)</td></tr>
+              <tr><td><span class="cat-badge symbol">기호</span></td><td class="mono">123 ~ 126</td><td>4</td><td>{ | } ~</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>이 가운데 화면에 보이는 <strong>출력 가능 문자</strong>는 32(공백)부터 126(~)까지 95개이고, 나머지 33개(0~31, 127)가 제어문자입니다. 공백(32)이 출력 가능 문자의 첫 번째, 물결표(126)가 마지막이라는 점도 기억해 둘 만합니다.</p>
+
+        <h2 id="common-codes">3. 자주 쓰는 아스키코드 값</h2>
+        <p>아래 표는 실무에서 특히 자주 찾는 값만 추렸습니다. 전체 목록은 <a href="../ascii-table.html">아스키코드 전체 표(0~127)</a>에서 분류 필터와 검색으로 확인할 수 있습니다.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>문자</th><th>10진수</th><th>16진수</th><th>2진수</th><th>설명</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">' '(공백)</td><td class="mono">32</td><td class="mono">0x20</td><td class="mono">00100000</td><td>스페이스(SP)</td></tr>
+              <tr><td class="mono">!</td><td class="mono">33</td><td class="mono">0x21</td><td class="mono">00100001</td><td>느낌표, 출력 가능한 첫 문자</td></tr>
+              <tr><td class="mono">#</td><td class="mono">35</td><td class="mono">0x23</td><td class="mono">00100011</td><td>샵(해시), URL의 프래그먼트 기호</td></tr>
+              <tr><td class="mono">&amp;</td><td class="mono">38</td><td class="mono">0x26</td><td class="mono">00100110</td><td>앰퍼샌드, HTML 엔티티의 시작 기호</td></tr>
+              <tr><td class="mono">/</td><td class="mono">47</td><td class="mono">0x2F</td><td class="mono">00101111</td><td>슬래시, 경로 구분자</td></tr>
+              <tr><td class="mono">'0'</td><td class="mono">48</td><td class="mono">0x30</td><td class="mono">00110000</td><td>숫자 문자 0의 시작</td></tr>
+              <tr><td class="mono">'9'</td><td class="mono">57</td><td class="mono">0x39</td><td class="mono">00111001</td><td>숫자 문자 9의 끝</td></tr>
+              <tr><td class="mono">:</td><td class="mono">58</td><td class="mono">0x3A</td><td class="mono">00111010</td><td>콜론</td></tr>
+              <tr><td class="mono">@</td><td class="mono">64</td><td class="mono">0x40</td><td class="mono">01000000</td><td>골뱅이, 대문자 A 바로 앞</td></tr>
+              <tr><td class="mono">A</td><td class="mono">65</td><td class="mono">0x41</td><td class="mono">01000001</td><td>영문 대문자 시작</td></tr>
+              <tr><td class="mono">M</td><td class="mono">77</td><td class="mono">0x4D</td><td class="mono">01001101</td><td>대문자 13번째(A=1)</td></tr>
+              <tr><td class="mono">Z</td><td class="mono">90</td><td class="mono">0x5A</td><td class="mono">01011010</td><td>영문 대문자 끝</td></tr>
+              <tr><td class="mono">[</td><td class="mono">91</td><td class="mono">0x5B</td><td class="mono">01011011</td><td>여는 대괄호</td></tr>
+              <tr><td class="mono">\</td><td class="mono">92</td><td class="mono">0x5C</td><td class="mono">01011100</td><td>역슬래시(이스케이프 기호)</td></tr>
+              <tr><td class="mono">_</td><td class="mono">95</td><td class="mono">0x5F</td><td class="mono">01011111</td><td>밑줄(언더스코어)</td></tr>
+              <tr><td class="mono">`</td><td class="mono">96</td><td class="mono">0x60</td><td class="mono">01100000</td><td>백틱(그레이브), 소문자 a 바로 앞</td></tr>
+              <tr><td class="mono">a</td><td class="mono">97</td><td class="mono">0x61</td><td class="mono">01100001</td><td>영문 소문자 시작</td></tr>
+              <tr><td class="mono">z</td><td class="mono">122</td><td class="mono">0x7A</td><td class="mono">01111010</td><td>영문 소문자 끝</td></tr>
+              <tr><td class="mono">{</td><td class="mono">123</td><td class="mono">0x7B</td><td class="mono">01111011</td><td>여는 중괄호</td></tr>
+              <tr><td class="mono">~</td><td class="mono">126</td><td class="mono">0x7E</td><td class="mono">01111110</td><td>물결표, 출력 가능한 마지막 문자</td></tr>
+              <tr><td class="mono">DEL</td><td class="mono">127</td><td class="mono">0x7F</td><td class="mono">01111111</td><td>삭제 제어문자</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="calculation">4. 외우지 않고 계산으로 찾는 법</h2>
+        <p>아스키코드는 시작 값 몇 개만 알면 나머지는 계산으로 구할 수 있습니다. 시험을 보거나 코드를 디버깅할 때 유용한 규칙입니다.</p>
+        <ul>
+          <li><strong>'A' = 65, 'a' = 97</strong> — 모든 영문자에서 <strong>소문자 = 대문자 + 32</strong>입니다. 예: 'C'(67) + 32 = 99 → 'c'.</li>
+          <li><strong>'0' = 48</strong> — 숫자 문자 'd'의 코드는 <code class="inline-code">48 + d</code>입니다. '7'은 48 + 7 = 55(0x37)입니다.</li>
+          <li><strong>문자 → 숫자</strong> — <code class="inline-code">'7' - 48 = 7</code>, 즉 문자 코드에서 48을 빼면 실제 정수 값을 얻습니다.</li>
+          <li><strong>대문자/소문자 판별</strong> — 코드가 65~90이면 대문자, 97~122이면 소문자입니다.</li>
+        </ul>
+        <pre class="code-block"><span class="c">// 자바스크립트에서 아스키코드 다루기</span>
+<span class="k">const</span> code = <span class="s">"A"</span>.charCodeAt(0);        <span class="c">// 65</span>
+String.fromCharCode(65);                 <span class="c">// "A"</span>
+
+<span class="c">// 대소문자 차이 32를 이용한 변환</span>
+<span class="k">const</span> upper = <span class="s">"a"</span>.charCodeAt(0) - 32;     <span class="c">// 65</span>
+String.fromCharCode(upper);              <span class="c">// "A"</span>
+
+<span class="c">// 문자 '7'을 정수 7로 바꾸기</span>
+<span class="k">const</span> n = <span class="s">"7"</span>.charCodeAt(0) - 48;      <span class="c">// 7</span></pre>
+        <div class="callout tip"><strong>팁:</strong> 16진수로 보면 더 쉽습니다. 'A'는 0x41, 'a'는 0x61이라 둘째 자리만 4→6으로 0x20(32) 차이가 납니다. 0x41, 0x61처럼 <a href="../index.html">변환기</a>의 '코드 → 문자' 탭에 넣으면 즉시 문자로 확인할 수 있습니다.</div>
+
+        <h2 id="control-chars">5. 제어문자와 줄바꿈 이야기</h2>
+        <p>0~31과 127은 글자가 아니라 장치를 제어하는 코드라서 <strong>제어문자</strong>라고 부릅니다. 프린터에 종이를 넘기라고 하거나, 벨을 울리거나, 전송을 끝내라는 신호에 쓰였고 지금도 줄바꿈·탭 같은 용도로 남아 있습니다.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>약어</th><th>10진수</th><th>16진수</th><th>이스케이프</th><th>하는 일</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">NUL</td><td class="mono">0</td><td class="mono">0x00</td><td class="mono">\0</td><td>널 문자, 문자열의 끝을 표시하기도 함</td></tr>
+              <tr><td class="mono">BEL</td><td class="mono">7</td><td class="mono">0x07</td><td class="mono">\x07</td><td>경고음(벨) 울리기</td></tr>
+              <tr><td class="mono">BS</td><td class="mono">8</td><td class="mono">0x08</td><td class="mono">\b</td><td>백스페이스(커서를 한 칸 뒤로)</td></tr>
+              <tr><td class="mono">HT</td><td class="mono">9</td><td class="mono">0x09</td><td class="mono">\t</td><td>가로 탭(TAB)</td></tr>
+              <tr><td class="mono">LF</td><td class="mono">10</td><td class="mono">0x0A</td><td class="mono">\n</td><td>줄바꿈(Line Feed), 유닉스 계열의 줄 끝</td></tr>
+              <tr><td class="mono">FF</td><td class="mono">12</td><td class="mono">0x0C</td><td class="mono">\f</td><td>폼 피드(페이지 넘김)</td></tr>
+              <tr><td class="mono">CR</td><td class="mono">13</td><td class="mono">0x0D</td><td class="mono">\r</td><td>캐리지 리턴(커서를 줄 맨 앞으로)</td></tr>
+              <tr><td class="mono">ESC</td><td class="mono">27</td><td class="mono">0x1B</td><td class="mono">\x1B</td><td>이스케이프(단말기 제어 시퀀스의 시작)</td></tr>
+              <tr><td class="mono">DEL</td><td class="mono">127</td><td class="mono">0x7F</td><td class="mono">\x7F</td><td>삭제</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>줄바꿈 이야기를 한 번은 들어 봤을 겁니다. 윈도우 텍스트 파일은 줄 끝을 <strong>CR+LF(0D 0A)</strong>로, 유닉스·리눅스·macOS는 <strong>LF(0A)</strong>로 씁니다. 그래서 윈도우에서 만든 파일을 리눅스로 옮기면 줄 끝에 <code class="inline-code">^M</code>이 붙어 보이기도 하고, 반대로 옮기면 한 줄로 이어 붙기도 합니다. 코드에서 문자열을 비교할 때 <code class="inline-code">\r\n</code>과 <code class="inline-code">\n</code>이 섞이면 버그가 나므로, 파일을 읽은 뒤 줄 끝을 통일하는 습관이 좋습니다.</p>
+
+        <h2 id="extended-ascii">6. 확장 아스키와 한글(CP949·EUC-KR)</h2>
+        <p>아스키의 0~127 바깥, 128~255(0x80~0xFF)는 원래 표준에 없던 영역입니다. 이 영역에는 제조사·국가별로 서로 다른 문자가 들어갔는데, 이를 통틀어 <strong>확장 아스키(Extended ASCII)</strong>라고 합니다. IBM PC의 CP437(상자 그리기 기호), 서유럽용 ISO-8859-1(Latin-1), 윈도우의 CP1252 등이 대표적입니다.</p>
+        <p>중요한 점은 <strong>확장 아스키는 표준이 하나로 정해져 있지 않다</strong>는 것입니다. 같은 바이트 값이 코드 페이지에 따라 다른 글자로 보입니다. 한글도 마찬가지로, 예전 한국어 환경에서는 1바이트로는 부족해서 두 바이트를 합쳐 한 글자를 표현하는 <strong>EUC-KR / CP949</strong>를 썼습니다. '가'는 CP949로 <code class="inline-code">B0 A1</code>, 유니코드 U+AC00을 UTF-8로 저장하면 <code class="inline-code">EA B0 80</code>입니다. 같은 '가'인데 저장된 바이트가 완전히 다르죠.</p>
+        <div class="callout warn"><strong>주의:</strong> "아스키코드로 한글을 변환한다"는 말은 엄밀히는 틀렸습니다. 아스키(0~127)에 한글은 없기 때문입니다. 한글을 다룰 때는 유니코드(코드 포인트)와 UTF-8(저장 방식)을 구분해야 합니다. 자세한 내용은 <a href="unicode-utf8-guide.html">유니코드와 UTF-8의 차이, 한글 깨짐 해결법</a>에서 이어집니다.</div>
+
+        <h2 id="tool">7. 변환기로 직접 확인하기</h2>
+        <p>이 사이트의 <a href="../index.html">아스키·유니코드 변환기</a>에서는 문자 하나를 입력하면 10진수·16진수·8진수·2진수는 물론 유니코드(U+), JS/CSS 이스케이프, HTML 엔티티, URL 인코딩, UTF-8 바이트까지 한 번에 보여 줍니다. 반대로 <code class="inline-code">65</code>, <code class="inline-code">0x41</code>, <code class="inline-code">U+0041</code>, <code class="inline-code">%41</code>처럼 코드를 입력하면 어떤 문자인지 즉시 복원됩니다. 128개 전체 값은 <a href="../ascii-table.html">아스키코드 전체 표</a>에서 분류별로 검색해 보세요.</p>
+
+        <div class="cta-card">
+          <div>
+            <h3>문자 하나를 모든 코드로 바꿔 보세요</h3>
+            <p>입력 즉시 아스키·유니코드·UTF-8·HTML 엔티티·URL 인코딩 결과가 나옵니다. 설치도 로그인도 필요 없습니다.</p>
+          </div>
+          <a class="cta-btn" href="../index.html">변환기 열기 →</a>
+        </div>
+
+        <nav class="article-nav" aria-label="다른 가이드">
+          <a href="../ascii-table.html"><span>함께 보기</span>아스키코드 전체 표 (0~127) →</a>
+          <a href="unicode-utf8-guide.html"><span>다음 글</span>유니코드와 UTF-8의 차이, 한글 깨짐 해결법 →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">^_^</span>
+            <span class="logo-text">아스키코드 변환기<small>ASCII · Unicode Toolkit</small></span>
+          </a>
+          <p>문자와 코드를 오가는 가장 빠른 방법. 아스키코드·유니코드·UTF-8·HTML 엔티티·URL 인코딩을 브라우저에서 안전하게 변환합니다. 입력 내용은 서버로 전송되지 않습니다.</p>
+        </div>
+        <div class="footer-col">
+          <h4>도구</h4>
+          <ul>
+            <li><a href="../index.html">문자 ↔ 코드 변환기</a></li>
+            <li><a href="../ascii-table.html">아스키코드 전체 표</a></li>
+            <li><a href="../symbols.html">특수문자 모음</a></li>
+            <li><a href="../blank.html">공백문자·투명 닉네임 복사</a></li>
+            <li><a href="../ascii-art.html">아스키 아트 만들기</a></li>
+            <li><a href="../url-encode.html">URL 인코딩 변환기</a></li>
+            <li><a href="../html-entities.html">HTML 엔티티 표</a></li>
+            <li><a href="../char-count.html">글자수 세기·바이트 계산기</a></li>
+            <li><a href="../emoji.html">한글 검색 이모지 복사</a></li>
+            <li><a href="../base-convert.html">진수·Base64 변환기</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>가이드</h4>
+          <ul>
+            <li><a href="../guides/ascii-code-guide.html">아스키코드 원리와 구성</a></li>
+            <li><a href="../guides/unicode-utf8-guide.html">유니코드 vs UTF-8, 한글 깨짐</a></li>
+            <li><a href="../guides/url-encoding-html-entity-guide.html">URL 인코딩과 HTML 엔티티</a></li>
+            <li><a href="../guides/escape-characters-guide.html">이스케이프 문자 정리</a></li>
+            <li><a href="../guides/control-characters.html">제어문자(CR·LF·TAB·ESC) 정리</a></li>
+            <li><a href="../guides/korean-encoding-fix.html">한글 깨짐 해결 (CSV·EUC-KR)</a></li>
+            <li><a href="../guides/nickname-symbols.html">게임 닉네임·SNS 꾸미기 기호</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>안내</h4>
+          <ul>
+            <li><a href="../about.html">사이트 소개</a></li>
+            <li><a href="../privacy.html">개인정보처리방침</a></li>
+            <li><a href="../contact.html">문의하기</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="footerYear">2026</span> 아스키코드 변환기. 모든 변환은 브라우저에서 처리됩니다.</span>
+        <span>문의: dnflghdyd@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/visit-counter.js"></script>
+</body>
+</html>

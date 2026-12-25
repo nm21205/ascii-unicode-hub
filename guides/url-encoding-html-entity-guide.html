@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>URL 인코딩(퍼센트 인코딩)과 HTML 엔티티 실전 정리 - 아스키코드 변환기 | ascii.pe.kr</title>
+  <meta name="description" content="아스키코드 변환기 | URL 인코딩(퍼센트 인코딩)의 원리와 자주 쓰는 인코딩 표, encodeURI와 encodeURIComponent의 차이, 그리고 HTML 엔티티(10진·16진·명명)의 사용법과 XSS 방지 실전 예시를 정리했습니다.">
+  <meta name="keywords" content="URL 인코딩, 퍼센트 인코딩, URL 디코딩, encodeURIComponent, HTML 엔티티, &#x, &amp;, HTML 이스케이프">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ascii.pe.kr/guides/url-encoding-html-entity-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="URL 인코딩(퍼센트 인코딩)과 HTML 엔티티 실전 정리 - 아스키코드 변환기">
+  <meta property="og:site_name" content="아스키코드 변환기">
+  <meta property="og:description" content="%20, %EA%B0%80는 어떻게 만들어지고 &amp;lt; &amp;amp; &amp;nbsp;는 언제 쓰는지 실무 기준으로 정리합니다.">
+  <meta property="og:url" content="https://ascii.pe.kr/guides/url-encoding-html-entity-guide.html">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/x-icon" sizes="any" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9677892204769800" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo" aria-label="아스키코드 변환기 홈">
+        <span class="logo-mark" aria-hidden="true">^_^</span>
+        <span class="logo-text">아스키코드 변환기<small>ASCII · Unicode Toolkit</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+        <a href="../index.html">변환기</a>
+        <a href="../index.html#quick-tools">빠른 도구</a>
+        <a href="../ascii-table.html">아스키 표</a>
+        <a href="../symbols.html">특수문자</a>
+        <a href="ascii-code-guide.html" aria-current="page">가이드</a>
+        <a href="../about.html">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="article-wrap">
+      <nav class="breadcrumb" aria-label="위치 경로">
+        <a href="../index.html">홈</a><span class="sep">›</span><a href="ascii-code-guide.html">가이드</a><span class="sep">›</span><span>URL 인코딩과 HTML 엔티티</span>
+      </nav>
+
+      <header class="article-head">
+        <span class="guide-tag">실전 가이드</span>
+        <h1>URL 인코딩(퍼센트 인코딩)과 HTML 엔티티 실전 정리</h1>
+        <div class="article-meta">
+          <span>읽는 시간 약 8분</span>
+          <span>주제: Percent-Encoding · HTML Entity · Escape</span>
+          <span>업데이트: 2026. 12. 21.</span>
+        </div>
+      </header>
+
+      <article class="article-body">
+        <p>브라우저 주소창에 한글 검색어를 넣으면 뒤쪽에서 <code class="inline-code">%ED%95%9C%EA%B8%80</code>처럼 바뀌고, HTML 소스에서 <code class="inline-code">&amp;amp;</code>이나 <code class="inline-code">&amp;nbsp;</code>를 본 적이 있을 것입니다. 둘 다 "특별한 의미를 가진 문자를 안전한 코드로 바꿔 적는" 같은 아이디어에서 출발합니다. 이 글에서는 URL 인코딩과 HTML 엔티티를 원리부터 실전 주의점까지 정리합니다.</p>
+
+        <div class="toc" aria-label="목차">
+          <strong>이 글에서 다루는 내용</strong>
+          <ol>
+            <li><a href="#why-url">URL 인코딩은 왜 필요할까</a></li>
+            <li><a href="#percent-rule">퍼센트 인코딩의 원리</a></li>
+            <li><a href="#url-table">자주 쓰는 URL 인코딩 값</a></li>
+            <li><a href="#encode-functions">encodeURI vs encodeURIComponent</a></li>
+            <li><a href="#html-entity">HTML 엔티티의 세 가지 표기</a></li>
+            <li><a href="#entity-table">자주 쓰는 HTML 엔티티 표</a></li>
+            <li><a href="#practice">실전 예시와 주의점</a></li>
+          </ol>
+        </div>
+
+        <h2 id="why-url">1. URL 인코딩은 왜 필요할까</h2>
+        <p>URL은 원래 인터넷 주소 체계(RFC 3986)에 따라 <strong>아스키 문자 일부</strong>로만 쓰도록 설계됐습니다. 그런데 주소에는 한글 검색어, 공백, <code class="inline-code">&amp;</code>, <code class="inline-code">?</code>, <code class="inline-code">#</code> 같은 문자가 들어갈 수 있습니다. 이 문자들이 그대로 URL에 들어가면 주소의 구조를 구분하는 기호(<code class="inline-code">?</code>는 쿼리 시작, <code class="inline-code">&amp;</code>는 파라미터 구분, <code class="inline-code">#</code>는 조각)와 충돌합니다.</p>
+        <p>그래서 URL에 담아도 안전하지 않은 문자는 <strong>바이트 값 하나하나를 <code class="inline-code">%</code>와 두 자리 16진수로 바꿔</strong> 적습니다. 이것이 <strong>퍼센트 인코딩(percent-encoding)</strong>, 흔히 말하는 URL 인코딩입니다. 공백이 <code class="inline-code">%20</code>이 되는 것이 가장 익숙한 예입니다.</p>
+
+        <h2 id="percent-rule">2. 퍼센트 인코딩의 원리</h2>
+        <p>순서는 간단합니다. ① 문자를 유니코드 번호로 보고 → ② UTF-8 바이트로 바꾸고 → ③ 각 바이트를 <code class="inline-code">%XX</code>로 적습니다.</p>
+        <pre class="code-block"><span class="c"># '가'를 URL 인코딩하면</span>
+'가' → U+AC00 → UTF-8 <span class="k">EA B0 80</span> → <span class="s">%EA%B0%80</span>
+
+<span class="c"># '한글'을 URL 인코딩하면</span>
+'한' U+D55C → ED 95 9C → %ED%95%9C
+'글' U+AE00 → EA B8 80 → %EA%B8%80
+→ <span class="s">%ED%95%9C%EA%B8%80</span>
+
+<span class="c"># 공백과 특수문자</span>
+' ' (0x20) → <span class="s">%20</span>
+'&amp;' (0x26) → <span class="s">%26</span>
+'?' (0x3F) → <span class="s">%3F</span></pre>
+        <p>아스키 영역의 숫자·영문자와 일부 기호(<code class="inline-code">A-Z a-z 0-9 - _ . ~</code>)는 <strong>비예약 문자(unreserved)</strong>라서 그대로 두어도 됩니다. 브라우저는 보통 이 문자들은 인코딩하지 않습니다. 반면 위 예시처럼 모든 바이트를 <code class="inline-code">%XX</code>로 바꾸는 방식도 결과는 동일하게 해독됩니다.</p>
+        <div class="callout tip"><strong>팁:</strong> 이 사이트의 <a href="../index.html">변환기</a>는 모든 UTF-8 바이트를 <code class="inline-code">%XX</code>로 표시합니다. '가'를 입력하면 <code class="inline-code">%EA%B0%80</code>, '3'을 입력하면 <code class="inline-code">%33</code>이 나옵니다. 코드 → 문자 탭에 <code class="inline-code">%EA%B0%80</code>를 넣으면 다시 '가'로 복원됩니다.</div>
+
+        <h2 id="url-table">3. 자주 쓰는 URL 인코딩 값</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>문자</th><th>인코딩</th><th>문자</th><th>인코딩</th><th>문자</th><th>인코딩</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">공백</td><td class="mono">%20</td><td class="mono">!</td><td class="mono">%21</td><td class="mono">"</td><td class="mono">%22</td></tr>
+              <tr><td class="mono">#</td><td class="mono">%23</td><td class="mono">$</td><td class="mono">%24</td><td class="mono">%</td><td class="mono">%25</td></tr>
+              <tr><td class="mono">&amp;</td><td class="mono">%26</td><td class="mono">'</td><td class="mono">%27</td><td class="mono">(</td><td class="mono">%28</td></tr>
+              <tr><td class="mono">)</td><td class="mono">%29</td><td class="mono">*</td><td class="mono">%2A</td><td class="mono">+</td><td class="mono">%2B</td></tr>
+              <tr><td class="mono">,</td><td class="mono">%2C</td><td class="mono">/</td><td class="mono">%2F</td><td class="mono">:</td><td class="mono">%3A</td></tr>
+              <tr><td class="mono">;</td><td class="mono">%3B</td><td class="mono">&lt;</td><td class="mono">%3C</td><td class="mono">=</td><td class="mono">%3D</td></tr>
+              <tr><td class="mono">&gt;</td><td class="mono">%3E</td><td class="mono">?</td><td class="mono">%3F</td><td class="mono">@</td><td class="mono">%40</td></tr>
+              <tr><td class="mono">[</td><td class="mono">%5B</td><td class="mono">\</td><td class="mono">%5C</td><td class="mono">]</td><td class="mono">%5D</td></tr>
+              <tr><td class="mono">^</td><td class="mono">%5E</td><td class="mono">_</td><td class="mono">%5F</td><td class="mono">`</td><td class="mono">%60</td></tr>
+              <tr><td class="mono">{</td><td class="mono">%7B</td><td class="mono">|</td><td class="mono">%7C</td><td class="mono">}</td><td class="mono">%7D</td></tr>
+              <tr><td class="mono">~</td><td class="mono">%7E</td><td class="mono">한</td><td class="mono">%ED%95%9C</td><td class="mono">글</td><td class="mono">%EA%B8%80</td></tr>
+              <tr><td class="mono">가</td><td class="mono">%EA%B0%80</td><td class="mono">나</td><td class="mono">%EB%82%98</td><td class="mono">😀</td><td class="mono">%F0%9F%98%80</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>참고로 HTML <code class="inline-code">&lt;form&gt;</code>의 기본 전송 방식(<code class="inline-code">application/x-www-form-urlencoded</code>)에서는 공백을 <code class="inline-code">%20</code> 대신 <code class="inline-code">+</code>로 적기도 합니다. 그래서 쿼리 문자열을 해석할 때 <code class="inline-code">+</code>를 공백으로 바꾸는 처리가 흔히 필요합니다. 하지만 주소 경로(path)에서는 <code class="inline-code">+</code>는 글자 그대로 '+'이므로 혼동하지 않아야 합니다.</p>
+
+        <h2 id="encode-functions">4. encodeURI vs encodeURIComponent</h2>
+        <p>자바스크립트에는 비슷한 이름의 인코딩 함수가 두 개 있습니다. 차이는 URL의 구조 기호(예: <code class="inline-code">:</code> <code class="inline-code">/</code> <code class="inline-code">?</code> <code class="inline-code">#</code> <code class="inline-code">&amp;</code> <code class="inline-code">=</code> <code class="inline-code">+</code>)를 인코딩하느냐입니다.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>함수</th><th>인코딩하는 문자</th><th>쓰는 곳</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code class="inline-code">encodeURI</code></td><td>구조 기호(: / ? # &amp; = + 등)는 그대로 둠</td><td>완성된 URL 전체를 안전하게 만들 때</td></tr>
+              <tr><td><code class="inline-code">encodeURIComponent</code></td><td>구조 기호까지 모두 인코딩</td><td>쿼리 파라미터 값, 경로의 한 조각을 넣을 때</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre class="code-block"><span class="c">// 검색어 'A&amp;B C'를 파라미터 값으로 넣기</span>
+<span class="k">const</span> q = <span class="s">"A&amp;B C"</span>;
+encodeURIComponent(q);  <span class="c">// "A%26B%20C"  ← &amp;가 값 안에서 구분자로 오해되지 않음</span>
+encodeURI(q);           <span class="c">// "A&amp;B%20C"    ← &amp;가 그대로 남아 파라미터가 갈라짐</span>
+
+<span class="c">// 안전한 방법: URLSearchParams 사용</span>
+<span class="k">const</span> params = <span class="k">new</span> URLSearchParams({ q: <span class="s">"한글 검색"</span> });
+params.toString();      <span class="c">// "q=%ED%95%9C%EA%B8%80+%EA%B2%80%EC%83%89"</span></pre>
+        <div class="callout warn"><strong>주의:</strong> 이미 인코딩된 문자열을 다시 인코딩하면 <code class="inline-code">%</code>가 <code class="inline-code">%25</code>로 바뀌어 <code class="inline-code">%2541</code> 같은 값이 됩니다("이중 인코딩"). 파라미터를 꺼낼 때는 디코딩을 한 번만 하고, 이미 디코딩된 값에는 다시 디코딩을 하지 마세요. 또한 <code class="inline-code">decodeURIComponent("%E0%A4%A")</code>처럼 형식이 깨진 값은 예외를 던지므로 <code class="inline-code">try / catch</code>로 감싸는 것이 안전합니다.</div>
+
+        <h2 id="html-entity">5. HTML 엔티티의 세 가지 표기</h2>
+        <p>HTML에서 <code class="inline-code">&lt;</code>는 태그의 시작, <code class="inline-code">&amp;</code>는 엔티티의 시작을 뜻합니다. 본문에 이런 글자를 그대로 쓰면 브라우저가 태그나 코드로 해석하므로, <strong>문자 참조(character reference)</strong>라는 표기로 바꿔 씁니다. 방법은 세 가지입니다.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>방식</th><th>형식</th><th>예 ('3' = U+0033)</th><th>설명</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>10진수 숫자 참조</td><td class="mono">&amp;#십진수;</td><td class="mono">&amp;#51;</td><td>코드 포인트를 10진수로 적음</td></tr>
+              <tr><td>16진수 숫자 참조</td><td class="mono">&amp;#x16진수;</td><td class="mono">&amp;#x33;</td><td>코드 포인트를 16진수로 적음 (대소문자 무관)</td></tr>
+              <tr><td>명명 참조</td><td class="mono">&amp;이름;</td><td class="mono">&amp;amp; &amp;lt; &amp;nbsp;</td><td>자주 쓰는 문자에 이름을 붙임</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>숫자 참조는 유니코드 코드 포인트만 알면 어떤 문자든 적을 수 있어서 범용적이고(①은 <code class="inline-code">&amp;#9312;</code> 또는 <code class="inline-code">&amp;#x2460;</code>), 명명 참조는 읽기 편합니다. 화면에 보이는 결과는 모두 같습니다.</p>
+
+        <h2 id="entity-table">6. 자주 쓰는 HTML 엔티티 표</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>문자</th><th>명명 참조</th><th>10진수 참조</th><th>16진수 참조</th><th>설명</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">&amp;</td><td class="mono">&amp;amp;</td><td class="mono">&amp;#38;</td><td class="mono">&amp;#x26;</td><td>앰퍼샌드</td></tr>
+              <tr><td class="mono">&lt;</td><td class="mono">&amp;lt;</td><td class="mono">&amp;#60;</td><td class="mono">&amp;#x3C;</td><td>보다 작음(태그 시작)</td></tr>
+              <tr><td class="mono">&gt;</td><td class="mono">&amp;gt;</td><td class="mono">&amp;#62;</td><td class="mono">&amp;#x3E;</td><td>보다 큼(태그 끝)</td></tr>
+              <tr><td class="mono">"</td><td class="mono">&amp;quot;</td><td class="mono">&amp;#34;</td><td class="mono">&amp;#x22;</td><td>큰따옴표</td></tr>
+              <tr><td class="mono">'</td><td class="mono">&amp;apos;</td><td class="mono">&amp;#39;</td><td class="mono">&amp;#x27;</td><td>작은따옴표</td></tr>
+              <tr><td>(공백)</td><td class="mono">&amp;nbsp;</td><td class="mono">&amp;#160;</td><td class="mono">&amp;#xA0;</td><td>줄바꿈 없는 공백</td></tr>
+              <tr><td class="mono">©</td><td class="mono">&amp;copy;</td><td class="mono">&amp;#169;</td><td class="mono">&amp;#xA9;</td><td>저작권</td></tr>
+              <tr><td class="mono">®</td><td class="mono">&amp;reg;</td><td class="mono">&amp;#174;</td><td class="mono">&amp;#xAE;</td><td>등록 상표</td></tr>
+              <tr><td class="mono">™</td><td class="mono">&amp;trade;</td><td class="mono">&amp;#8482;</td><td class="mono">&amp;#x2122;</td><td>상표</td></tr>
+              <tr><td class="mono">—</td><td class="mono">&amp;mdash;</td><td class="mono">&amp;#8212;</td><td class="mono">&amp;#x2014;</td><td>긴 줄표</td></tr>
+              <tr><td class="mono">–</td><td class="mono">&amp;ndash;</td><td class="mono">&amp;#8211;</td><td class="mono">&amp;#x2013;</td><td>짧은 줄표</td></tr>
+              <tr><td class="mono">…</td><td class="mono">&amp;hellip;</td><td class="mono">&amp;#8230;</td><td class="mono">&amp;#x2026;</td><td>말줄임표</td></tr>
+              <tr><td class="mono">←</td><td class="mono">&amp;larr;</td><td class="mono">&amp;#8592;</td><td class="mono">&amp;#x2190;</td><td>왼쪽 화살표</td></tr>
+              <tr><td class="mono">→</td><td class="mono">&amp;rarr;</td><td class="mono">&amp;#8594;</td><td class="mono">&amp;#x2192;</td><td>오른쪽 화살표</td></tr>
+              <tr><td class="mono">€</td><td class="mono">&amp;euro;</td><td class="mono">&amp;#8364;</td><td class="mono">&amp;#x20AC;</td><td>유로</td></tr>
+              <tr><td class="mono">₩</td><td class="mono">(명명 없음)</td><td class="mono">&amp;#8361;</td><td class="mono">&amp;#x20A9;</td><td>원</td></tr>
+              <tr><td class="mono">°</td><td class="mono">&amp;deg;</td><td class="mono">&amp;#176;</td><td class="mono">&amp;#xB0;</td><td>도(각도)</td></tr>
+              <tr><td class="mono">×</td><td class="mono">&amp;times;</td><td class="mono">&amp;#215;</td><td class="mono">&amp;#xD7;</td><td>곱하기</td></tr>
+              <tr><td class="mono">÷</td><td class="mono">&amp;divide;</td><td class="mono">&amp;#247;</td><td class="mono">&amp;#xF7;</td><td>나누기</td></tr>
+              <tr><td class="mono">①</td><td class="mono">(명명 없음)</td><td class="mono">&amp;#9312;</td><td class="mono">&amp;#x2460;</td><td>원문자 1</td></tr>
+              <tr><td class="mono">✓</td><td class="mono">(명명 없음)</td><td class="mono">&amp;#10003;</td><td class="mono">&amp;#x2713;</td><td>체크 표시</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="practice">7. 실전 예시와 주의점</h2>
+        <h3>HTML에 사용자 입력을 넣을 때는 반드시 이스케이프</h3>
+        <p>사용자가 입력한 내용을 그대로 HTML에 붙이면 <code class="inline-code">&lt;script&gt;</code> 같은 태그가 실행되는 XSS(크로스 사이트 스크립팅) 취약점이 생깁니다. 최소한 <code class="inline-code">&amp;</code>, <code class="inline-code">&lt;</code>, <code class="inline-code">&gt;</code>, <code class="inline-code">"</code>, <code class="inline-code">'</code>를 엔티티로 바꿔야 합니다.</p>
+        <pre class="code-block"><span class="k">function</span> escapeHtml(str) {
+  <span class="k">return</span> String(str)
+    .replace(/&amp;/g, <span class="s">"&amp;amp;"</span>)
+    .replace(/&lt;/g, <span class="s">"&amp;lt;"</span>)
+    .replace(/&gt;/g, <span class="s">"&amp;gt;"</span>)
+    .replace(/"/g, <span class="s">"&amp;quot;"</span>)
+    .replace(/'/g, <span class="s">"&amp;#39;"</span>);
+}
+escapeHtml(<span class="s">"&lt;b&gt;안녕&lt;/b&gt;"</span>);  <span class="c">// "&amp;lt;b&amp;gt;안녕&amp;lt;/b&amp;gt;"</span></pre>
+        <p>다만 요즘 브라우저 DOM에서는 문자열을 <code class="inline-code">textContent</code>로 넣으면 자동으로 안전하게 처리됩니다. HTML 문자열을 직접 조립할 때만 엔티티 이스케이프가 필요합니다.</p>
+        <h3>자주 하는 실수 4가지</h3>
+        <ol>
+          <li><strong>&amp;nbsp; 남용</strong> — 줄 간격이나 여백을 맞추려고 여러 개를 붙이면 화면 낭독기에서 "공백"이 반복 읽히고 반응형에서 깨집니다. 여백은 CSS <code class="inline-code">margin</code>·<code class="inline-code">padding</code>으로 주세요.</li>
+          <li><strong>이중 인코딩</strong> — URL 인코딩된 값을 다시 인코딩하면 <code class="inline-code">%25EA%B0%80</code>처럼 <code class="inline-code">%</code>가 <code class="inline-code">%25</code>로 바뀝니다.</li>
+          <li><strong>decodeURIComponent 예외 미처리</strong> — 잘못된 <code class="inline-code">%</code> 조합은 예외를 던집니다. <code class="inline-code">try / catch</code>로 원본을 유지하세요.</li>
+          <li><strong>엔티티에서 세미콜론 누락</strong> — <code class="inline-code">&amp;amp</code>처럼 <code class="inline-code">;</code>를 빼면 뒤 글자와 붙어 다른 엔티티로 해석될 수 있습니다. 항상 세미콜론으로 닫으세요.</li>
+        </ol>
+
+        <div class="cta-card">
+          <div>
+            <h3>문자와 URL 인코딩·HTML 엔티티를 한 번에 변환</h3>
+            <p>변환기에 문자를 넣으면 URL 인코딩(%XX)과 HTML 10진·16진 엔티티가 즉시 나옵니다.</p>
+          </div>
+          <a class="cta-btn" href="../index.html">변환기 열기 →</a>
+        </div>
+
+        <nav class="article-nav" aria-label="다른 가이드">
+          <a href="unicode-utf8-guide.html"><span>이전 글</span>유니코드와 UTF-8의 차이, 한글 깨짐 해결법 →</a>
+          <a href="escape-characters-guide.html"><span>다음 글</span>프로그래밍 이스케이프 문자 총정리 →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">^_^</span>
+            <span class="logo-text">아스키코드 변환기<small>ASCII · Unicode Toolkit</small></span>
+          </a>
+          <p>문자와 코드를 오가는 가장 빠른 방법. 아스키코드·유니코드·UTF-8·HTML 엔티티·URL 인코딩을 브라우저에서 안전하게 변환합니다. 입력 내용은 서버로 전송되지 않습니다.</p>
+        </div>
+        <div class="footer-col">
+          <h4>도구</h4>
+          <ul>
+            <li><a href="../index.html">문자 ↔ 코드 변환기</a></li>
+            <li><a href="../ascii-table.html">아스키코드 전체 표</a></li>
+            <li><a href="../symbols.html">특수문자 모음</a></li>
+            <li><a href="../blank.html">공백문자·투명 닉네임 복사</a></li>
+            <li><a href="../ascii-art.html">아스키 아트 만들기</a></li>
+            <li><a href="../url-encode.html">URL 인코딩 변환기</a></li>
+            <li><a href="../html-entities.html">HTML 엔티티 표</a></li>
+            <li><a href="../char-count.html">글자수 세기·바이트 계산기</a></li>
+            <li><a href="../emoji.html">한글 검색 이모지 복사</a></li>
+            <li><a href="../base-convert.html">진수·Base64 변환기</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>가이드</h4>
+          <ul>
+            <li><a href="../guides/ascii-code-guide.html">아스키코드 원리와 구성</a></li>
+            <li><a href="../guides/unicode-utf8-guide.html">유니코드 vs UTF-8, 한글 깨짐</a></li>
+            <li><a href="../guides/url-encoding-html-entity-guide.html">URL 인코딩과 HTML 엔티티</a></li>
+            <li><a href="../guides/escape-characters-guide.html">이스케이프 문자 정리</a></li>
+            <li><a href="../guides/control-characters.html">제어문자(CR·LF·TAB·ESC) 정리</a></li>
+            <li><a href="../guides/korean-encoding-fix.html">한글 깨짐 해결 (CSV·EUC-KR)</a></li>
+            <li><a href="../guides/nickname-symbols.html">게임 닉네임·SNS 꾸미기 기호</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>안내</h4>
+          <ul>
+            <li><a href="../about.html">사이트 소개</a></li>
+            <li><a href="../privacy.html">개인정보처리방침</a></li>
+            <li><a href="../contact.html">문의하기</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="footerYear">2026</span> 아스키코드 변환기. 모든 변환은 브라우저에서 처리됩니다.</span>
+        <span>문의: dnflghdyd@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/visit-counter.js"></script>
+</body>
+</html>

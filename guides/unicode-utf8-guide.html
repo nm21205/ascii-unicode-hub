@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>유니코드와 UTF-8의 차이, 그리고 한글 깨짐 해결법 - 아스키코드 변환기 | ascii.pe.kr</title>
+  <meta name="description" content="아스키코드 변환기 | 유니코드(코드 포인트)와 UTF-8(인코딩)의 차이를 한글 '가'(U+AC00 = EA B0 80)를 예로 설명하고, EUC-KR·CP949 혼동으로 생기는 한글 깨짐 현상의 원인과 HTML·서버·DB·CSV에서의 해결 방법을 정리했습니다.">
+  <meta name="keywords" content="유니코드 UTF-8 차이, 한글 깨짐 해결, UTF-8 변환, 유니코드란, 코드 포인트, EUC-KR CP949, 한글 인코딩">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ascii.pe.kr/guides/unicode-utf8-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="유니코드와 UTF-8의 차이, 그리고 한글 깨짐 해결법 - 아스키코드 변환기">
+  <meta property="og:site_name" content="아스키코드 변환기">
+  <meta property="og:description" content="코드 포인트(U+)와 인코딩(UTF-8)은 전혀 다른 개념입니다. 한글 '가'를 예로 원리와 해결법을 쉽게 정리합니다.">
+  <meta property="og:url" content="https://ascii.pe.kr/guides/unicode-utf8-guide.html">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/x-icon" sizes="any" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9677892204769800" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo" aria-label="아스키코드 변환기 홈">
+        <span class="logo-mark" aria-hidden="true">^_^</span>
+        <span class="logo-text">아스키코드 변환기<small>ASCII · Unicode Toolkit</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+        <a href="../index.html">변환기</a>
+        <a href="../index.html#quick-tools">빠른 도구</a>
+        <a href="../ascii-table.html">아스키 표</a>
+        <a href="../symbols.html">특수문자</a>
+        <a href="ascii-code-guide.html" aria-current="page">가이드</a>
+        <a href="../about.html">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="article-wrap">
+      <nav class="breadcrumb" aria-label="위치 경로">
+        <a href="../index.html">홈</a><span class="sep">›</span><a href="ascii-code-guide.html">가이드</a><span class="sep">›</span><span>유니코드 vs UTF-8, 한글 깨짐</span>
+      </nav>
+
+      <header class="article-head">
+        <span class="guide-tag">핵심 가이드</span>
+        <h1>유니코드와 UTF-8의 차이, 그리고 한글 깨짐 해결법</h1>
+        <div class="article-meta">
+          <span>읽는 시간 약 9분</span>
+          <span>주제: Unicode · UTF-8 · UTF-16 · EUC-KR · 한글 깨짐</span>
+          <span>업데이트: 2026. 12. 21.</span>
+        </div>
+      </header>
+
+      <article class="article-body">
+        <p>"유니코드로 바꿔 주세요"라는 말과 "UTF-8로 저장해 주세요"라는 말은 비슷하게 들리지만 전혀 다른 이야기입니다. 유니코드는 <strong>문자에 번호를 붙인 약속</strong>이고, UTF-8은 그 번호를 <strong>바이트로 저장하는 방식</strong>입니다. 이 구분이 잡히면 한글 깨짐의 원인도 자연스럽게 보입니다. 한글 '가'를 재료로 끝까지 따라가 보겠습니다.</p>
+
+        <div class="toc" aria-label="목차">
+          <strong>이 글에서 다루는 내용</strong>
+          <ol>
+            <li><a href="#two-concepts">유니코드와 인코딩은 다른 층이다</a></li>
+            <li><a href="#code-point">코드 포인트(U+)와 한글의 범위</a></li>
+            <li><a href="#utf8-rule">UTF-8이 바이트를 만드는 규칙</a></li>
+            <li><a href="#comparison">UTF-8·UTF-16·EUC-KR 비교</a></li>
+            <li><a href="#mojibake">한글 깨짐의 원인과 해결법</a></li>
+            <li><a href="#checklist">상황별 점검 체크리스트</a></li>
+            <li><a href="#normalization">NFC/NFD 정규화와 이모지</a></li>
+          </ol>
+        </div>
+
+        <h2 id="two-concepts">1. 유니코드와 인코딩은 다른 층이다</h2>
+        <p>컴퓨터가 글자를 다루는 과정은 두 단계로 나뉩니다.</p>
+        <ul>
+          <li><strong>문자 집합(Character Set)</strong>: '가'는 몇 번인가? → 유니코드가 정합니다. <strong>U+AC00</strong>.</li>
+          <li><strong>인코딩(Encoding)</strong>: 그 번호를 메모리·파일·네트워크에 어떤 바이트 배열로 쓸 것인가? → UTF-8은 <strong>EA B0 80</strong>, UTF-16(BE)은 <strong>AC 00</strong>, EUC-KR/CP949는 <strong>B0 A1</strong>.</li>
+        </ul>
+        <p>비유하자면 유니코드는 모든 나라 사람에게 고유한 <strong>주민등록번호</strong>를 부여한 명부이고, UTF-8·UTF-16은 그 번호를 국제 우편 봉투에 적는 <strong>표기 규칙</strong>입니다. 같은 사람(문자)이라도 봉투에 적는 방식(인코딩)을 바꾸면 보낸 사람과 받는 사람이 다른 규칙을 쓸 때 내용이 깨집니다.</p>
+        <div class="callout"><strong>한 줄 정리:</strong> 유니코드는 "문자의 번호표", UTF-8은 "그 번호를 바이트로 바꾸는 변환 규칙"입니다. 그래서 "유니코드 U+AC00"이라고 말할 수는 있어도 "유니코드 EA B0 80"이라고 말하면 엄밀히는 틀리고, "UTF-8로 인코딩한 EA B0 80"이 맞는 표현입니다.</div>
+
+        <h2 id="code-point">2. 코드 포인트(U+)와 한글의 범위</h2>
+        <p>유니코드에서 문자 하나에 부여된 번호를 <strong>코드 포인트(code point)</strong>라고 하고, 보통 <code class="inline-code">U+AC00</code>처럼 U+ 뒤에 16진수를 붙여 씁니다. 코드 포인트의 범위는 <code class="inline-code">U+0000</code>부터 <code class="inline-code">U+10FFFF</code>까지이며, 1,114,112개의 자리 중 약 15만 개 남짓이 현재 문자로 지정되어 있습니다.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>구역</th><th>코드 포인트 범위</th><th>대표 문자</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>기본 다국어 평면(BMP)</td><td class="mono">U+0000 ~ U+FFFF</td><td>아스키, 한글 음절, 한자, 대부분의 기호</td></tr>
+              <tr><td>한글 음절</td><td class="mono">U+AC00 ~ U+D7A3</td><td>가 ~ 힣 (11,172자)</td></tr>
+              <tr><td>한글 자모</td><td class="mono">U+1100 ~ U+11FF, U+3130 ~ U+318F</td><td>ㄱ, ㄴ, ㅏ, ㅑ 등 (조합형·호환 자모)</td></tr>
+              <tr><td>기호</td><td class="mono">U+2000 ~ U+2BFF</td><td>원문자 ①(U+2460), 화살표 →(U+2192), 수학 연산</td></tr>
+              <tr><td>확장 평면(SMP 등)</td><td class="mono">U+10000 ~ U+10FFFF</td><td>이모지 😀(U+1F600), 고대 문자 등</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>한글 음절이 <code class="inline-code">U+AC00</code>부터 연속으로 배치되어 있다는 점은 실무에서 유용합니다. 예를 들어 '가'가 U+AC00, '각'이 U+AC01, '갂'이 U+AC02 …처럼 초성·중성·종성 조합 순서대로 번호가 매겨져 있습니다. 그래서 유니코드 한글은 초성·중성·종성 인덱스로 산술 계산해 코드 포인트를 구할 수도 있습니다.</p>
+
+        <h2 id="utf8-rule">3. UTF-8이 바이트를 만드는 규칙</h2>
+        <p>UTF-8은 코드 포인트를 <strong>1~4바이트 가변 길이</strong>로 인코딩합니다. 아스키 문자는 1바이트 그대로 두고, 한글은 3바이트, 이모지는 4바이트를 씁니다. 이 설계 덕분에 UTF-8은 기존 아스키 데이터와 호환되면서도 전 세계 문자를 담을 수 있습니다.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>코드 포인트 범위</th><th>바이트 수</th><th>비트 패턴</th><th>예</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">U+0000 ~ U+007F</td><td>1바이트</td><td class="mono">0xxxxxxx</td><td>'A' U+0041 → 41</td></tr>
+              <tr><td class="mono">U+0080 ~ U+07FF</td><td>2바이트</td><td class="mono">110xxxxx 10xxxxxx</td><td>'é' U+00E9 → C3 A9</td></tr>
+              <tr><td class="mono">U+0800 ~ U+FFFF</td><td>3바이트</td><td class="mono">1110xxxx 10xxxxxx 10xxxxxx</td><td>'가' U+AC00 → EA B0 80</td></tr>
+              <tr><td class="mono">U+10000 ~ U+10FFFF</td><td>4바이트</td><td class="mono">11110xxx 10xxxxxx 10xxxxxx 10xxxxxx</td><td>'😀' U+1F600 → F0 9F 98 80</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>'가'(U+AC00)가 <code class="inline-code">EA B0 80</code>이 되는 과정을 직접 계산해 보겠습니다.</p>
+        <pre class="code-block"><span class="c"># U+AC00 = 1010 1100 0000 0000 (16비트)</span>
+<span class="c"># 3바이트 패턴: 1110xxxx 10xxxxxx 10xxxxxx 의 x 자리에 16비트를 채웁니다.</span>
+
+1110<span class="k">1010</span>   10<span class="k">110000</span>   10<span class="k">000000</span>
+  = <span class="s">EA</span>        <span class="s">B0</span>        <span class="s">80</span>
+
+<span class="c"># 결과: EA B0 80 (3바이트)  → URL 인코딩으로는 %EA%B0%80</span></pre>
+        <p>그림처럼 16비트를 4비트·6비트·6비트로 쪼개 각 바이트의 앞부분에 고정 비트(1110, 10, 10)를 붙입니다. 이 고정 비트 덕분에 UTF-8은 바이트 중간에서 시작해도 문자의 경계를 스스로 판별할 수 있습니다.</p>
+
+        <h2 id="comparison">4. UTF-8·UTF-16·EUC-KR 비교</h2>
+        <p>같은 문자열이라도 인코딩에 따라 바이트가 이렇게 달라집니다.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>문자</th><th>유니코드</th><th>UTF-8</th><th>UTF-16 (BE)</th><th>EUC-KR / CP949</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">A</td><td class="mono">U+0041</td><td class="mono">41 (1B)</td><td class="mono">00 41 (2B)</td><td class="mono">41 (1B)</td></tr>
+              <tr><td class="mono">가</td><td class="mono">U+AC00</td><td class="mono">EA B0 80 (3B)</td><td class="mono">AC 00 (2B)</td><td class="mono">B0 A1 (2B)</td></tr>
+              <tr><td class="mono">한</td><td class="mono">U+D55C</td><td class="mono">ED 95 9C (3B)</td><td class="mono">D5 5C (2B)</td><td class="mono">C7 D1 (2B)</td></tr>
+              <tr><td class="mono">글</td><td class="mono">U+AE00</td><td class="mono">EA B8 80 (3B)</td><td class="mono">AE 00 (2B)</td><td class="mono">B1 DB (2B)</td></tr>
+              <tr><td class="mono">😀</td><td class="mono">U+1F600</td><td class="mono">F0 9F 98 80 (4B)</td><td class="mono">D8 3D DE 00 (4B)</td><td class="mono">표현 불가</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>UTF-8</strong>은 전 세계 웹·파일·네트워크의 사실상 표준입니다. 아스키와 완전히 호환되고, 한 글자에 2바이트 넘게 쓰는 한국어·한자·이모지까지 표현합니다. <strong>UTF-16</strong>은 BMP 문자를 2바이트로 저장해 한글·한자 위주 문서에서 공간 효율이 조금 좋지만, 바이트 순서(BOM·엔디언) 문제와 아스키와의 비호환이 있습니다. <strong>EUC-KR/CP949</strong>는 한국어만을 위한 레거시 인코딩으로, 다른 나라 문자는 표현하지 못합니다.</p>
+
+        <h2 id="mojibake">5. 한글 깨짐의 원인과 해결법</h2>
+        <p>한글이 깨지는 이유는 거의 하나로 요약됩니다. <strong>저장하거나 보낸 쪽의 인코딩과 읽는 쪽이 가정한 인코딩이 다르기 때문</strong>입니다. 대표적인 증상과 원인을 살펴봅시다.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>증상</th><th>전형적인 원인</th><th>해결</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">占쏙옙, 占쌍봽</td><td>UTF-8/EUC-KR 바이트를 CP949로 잘못 해석</td><td>읽는 쪽 인코딩을 UTF-8로 지정</td></tr>
+              <tr><td class="mono">ì•œê¸€</td><td>UTF-8 바이트를 Latin-1(ISO-8859-1)로 해석</td><td>응답 헤더·DB 연결 문자셋을 UTF-8로</td></tr>
+              <tr><td class="mono">? 또는 □</td><td>인코딩 변환 중 표현하지 못하는 문자를 대체 문자로 바꿈</td><td>EUC-KR 대신 UTF-8 사용</td></tr>
+              <tr><td>엑셀에서 CSV 한글만 깨짐</td><td>엑셀이 BOM 없는 CSV를 시스템 ANSI(CP949)로 가정</td><td>UTF-8 BOM으로 저장하거나 '데이터 → 텍스트/CSV 가져오기'로 UTF-8 지정</td></tr>
+              <tr><td>파일명 한글 자모 분리(ㅎㅏㄴ)</td><td>macOS 파일명이 NFD(분해형)로 저장</td><td>NFC로 정규화(unicodedata.normalize)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>웹 페이지에서 한글이 깨질 때</h3>
+        <ul>
+          <li>HTML <code class="inline-code">&lt;head&gt;</code> 맨 앞에 <code class="inline-code">&lt;meta charset="UTF-8"&gt;</code>를 둡니다. 문서를 실제로 UTF-8로 저장해야 합니다.</li>
+          <li>서버 응답 헤더에 <code class="inline-code">Content-Type: text/html; charset=utf-8</code>이 있는지 확인합니다. 헤더와 메타 태그가 서로 다르면 헤더 쪽이 우선해 깨질 수 있습니다.</li>
+          <li>CSS·JS 파일의 한글 주석이나 문자열도 UTF-8로 저장하고, 필요하면 <code class="inline-code">&lt;script charset="utf-8"&gt;</code>를 지정합니다.</li>
+        </ul>
+        <h3>서버·프로그램에서 한글이 깨질 때</h3>
+        <pre class="code-block"><span class="c"># Python: 파일을 항상 인코딩을 명시해 열기</span>
+<span class="k">with</span> open(<span class="s">"data.csv"</span>, <span class="s">"r"</span>, encoding=<span class="s">"utf-8-sig"</span>) <span class="k">as</span> f:
+    text = f.read()
+
+<span class="c"># MySQL: 연결 문자셋 지정</span>
+<span class="c"># jdbc:mysql://localhost/db?useUnicode=true&amp;characterEncoding=utf8</span>
+
+<span class="c"># Java: 파일 읽기·쓰기 모두 UTF-8 명시</span>
+Files.readString(Path.of(<span class="s">"a.txt"</span>), StandardCharsets.UTF_8);</pre>
+        <div class="callout warn"><strong>주의:</strong> "한글 깨짐"이 보일 때 이미 변환된 문자열을 다시 변환하면 <code class="inline-code">ì•œê¸€</code>처럼 깨진 글자가 두 번 깨집니다. 먼저 원본 바이트와 사용한 인코딩이 무엇인지 확인한 뒤 딱 한 번만 올바른 인코딩으로 해석하세요.</div>
+
+        <h2 id="checklist">6. 상황별 점검 체크리스트</h2>
+        <ol>
+          <li><strong>파일 저장 인코딩</strong>: 편집기(VS Code 등) 상태 표시줄에서 "UTF-8"인지 확인합니다. "EUC-KR"로 저장한 파일을 UTF-8로 읽으면 깨집니다.</li>
+          <li><strong>HTML 메타 태그</strong>: <code class="inline-code">&lt;meta charset="UTF-8"&gt;</code>가 <code class="inline-code">&lt;head&gt;</code>의 첫 부분에 있는지 봅니다.</li>
+          <li><strong>HTTP 헤더</strong>: 개발자 도구 → 네트워크 → 응답 헤더의 <code class="inline-code">content-type</code>에 charset이 있는지 확인합니다.</li>
+          <li><strong>데이터베이스</strong>: 테이블·컬럼 문자셋이 <code class="inline-code">utf8mb4</code>인지, 연결 문자열에 문자셋이 지정됐는지 확인합니다.</li>
+          <li><strong>CSV·엑셀</strong>: UTF-8 BOM(<code class="inline-code">EF BB BF</code>)을 붙여 저장하거나 엑셀의 가져오기 기능에서 UTF-8을 선택합니다.</li>
+          <li><strong>BOM</strong>: UTF-8 BOM이 문자열 맨 앞에 남아 첫 글자나 JSON 파싱이 깨지는 경우가 있습니다. 필요 없는 곳에서는 BOM 없는 UTF-8을 씁니다.</li>
+        </ol>
+
+        <h2 id="normalization">7. NFC/NFD 정규화와 이모지</h2>
+        <p>유니코드에는 같은 한글을 표현하는 방식이 두 가지 있습니다. '가'를 완성형 한 글자(U+AC00)로 저장하는 <strong>NFC</strong>와, 초성 'ㄱ'(U+1100) + 중성 'ㅏ'(U+1161)처럼 자모로 풀어 저장하는 <strong>NFD</strong>입니다. 화면에 보이는 모양은 같아도 코드 포인트와 바이트가 다르므로, 문자열 비교나 파일명 검색에서 "같은 글자인데 매칭이 안 되는" 문제가 생깁니다. macOS는 파일명을 NFD로 저장하는 경향이 있어 윈도우에서 만든 파일명과 충돌하기도 합니다. 이런 때는 <code class="inline-code">unicodedata.normalize("NFC", s)</code>처럼 한 형태로 통일합니다.</p>
+        <p>이모지(😀 U+1F600)는 BMP 바깥의 코드 포인트라 UTF-8로 4바이트(<code class="inline-code">F0 9F 98 80</code>)를 씁니다. 자바스크립트의 <code class="inline-code">length</code>는 UTF-16 코드 단위를 세므로 이모지 하나가 2로 계산되고, <code class="inline-code">Array.from("😀").length</code>나 <code class="inline-code">[...str]</code>를 써야 실제 글자 수 1을 얻습니다. 글자 수 제한을 구현할 때 자주 밟는 함정입니다.</p>
+
+        <div class="cta-card">
+          <div>
+            <h3>한글 '가'를 직접 변환해 확인해 보세요</h3>
+            <p>변환기에 '가'를 입력하면 U+AC00, 0xAC00, UTF-8 EA B0 80, URL 인코딩 %EA%B0%80가 바로 표시됩니다.</p>
+          </div>
+          <a class="cta-btn" href="../index.html">변환기 열기 →</a>
+        </div>
+
+        <nav class="article-nav" aria-label="다른 가이드">
+          <a href="ascii-code-guide.html"><span>이전 글</span>아스키코드(ASCII) 완벽 정리 →</a>
+          <a href="url-encoding-html-entity-guide.html"><span>다음 글</span>URL 인코딩과 HTML 엔티티 실전 정리 →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">^_^</span>
+            <span class="logo-text">아스키코드 변환기<small>ASCII · Unicode Toolkit</small></span>
+          </a>
+          <p>문자와 코드를 오가는 가장 빠른 방법. 아스키코드·유니코드·UTF-8·HTML 엔티티·URL 인코딩을 브라우저에서 안전하게 변환합니다. 입력 내용은 서버로 전송되지 않습니다.</p>
+        </div>
+        <div class="footer-col">
+          <h4>도구</h4>
+          <ul>
+            <li><a href="../index.html">문자 ↔ 코드 변환기</a></li>
+            <li><a href="../ascii-table.html">아스키코드 전체 표</a></li>
+            <li><a href="../symbols.html">특수문자 모음</a></li>
+            <li><a href="../blank.html">공백문자·투명 닉네임 복사</a></li>
+            <li><a href="../ascii-art.html">아스키 아트 만들기</a></li>
+            <li><a href="../url-encode.html">URL 인코딩 변환기</a></li>
+            <li><a href="../html-entities.html">HTML 엔티티 표</a></li>
+            <li><a href="../char-count.html">글자수 세기·바이트 계산기</a></li>
+            <li><a href="../emoji.html">한글 검색 이모지 복사</a></li>
+            <li><a href="../base-convert.html">진수·Base64 변환기</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>가이드</h4>
+          <ul>
+            <li><a href="../guides/ascii-code-guide.html">아스키코드 원리와 구성</a></li>
+            <li><a href="../guides/unicode-utf8-guide.html">유니코드 vs UTF-8, 한글 깨짐</a></li>
+            <li><a href="../guides/url-encoding-html-entity-guide.html">URL 인코딩과 HTML 엔티티</a></li>
+            <li><a href="../guides/escape-characters-guide.html">이스케이프 문자 정리</a></li>
+            <li><a href="../guides/control-characters.html">제어문자(CR·LF·TAB·ESC) 정리</a></li>
+            <li><a href="../guides/korean-encoding-fix.html">한글 깨짐 해결 (CSV·EUC-KR)</a></li>
+            <li><a href="../guides/nickname-symbols.html">게임 닉네임·SNS 꾸미기 기호</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>안내</h4>
+          <ul>
+            <li><a href="../about.html">사이트 소개</a></li>
+            <li><a href="../privacy.html">개인정보처리방침</a></li>
+            <li><a href="../contact.html">문의하기</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="footerYear">2026</span> 아스키코드 변환기. 모든 변환은 브라우저에서 처리됩니다.</span>
+        <span>문의: dnflghdyd@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/visit-counter.js"></script>
+</body>
+</html>

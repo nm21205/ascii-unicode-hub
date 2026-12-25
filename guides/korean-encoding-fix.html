@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UTF-8 · EUC-KR 한글 깨짐 해결 가이드 (엑셀 CSV, Ã­Â•Âœ 모지바케) - 아스키코드 변환기 | ascii.pe.kr</title>
+  <meta name="description" content="아스키코드 변환기 | 엑셀 CSV 한글 깨짐 해결법(UTF-8 BOM), 웹·DB에서 Ã­Â•Âœ처럼 모지바케가 생기는 원인과 UTF-8·EUC-KR·CP949를 코드로 구분하는 법을 정리했습니다. 깨진 글자를 붙여넣어 복구 후보를 찾는 간이 복구 도구도 제공합니다.">
+  <meta name="keywords" content="한글 깨짐, UTF-8 깨짐, EUC-KR 한글 깨짐, 엑셀 CSV 한글 깨짐, CSV UTF-8 BOM, 모지바케, Ã­Â•Âœ, CP949, utf-8-sig, 한글 복구">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ascii.pe.kr/guides/korean-encoding-fix.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="UTF-8 · EUC-KR 한글 깨짐 해결 가이드 (엑셀 CSV, Ã­Â•Âœ 모지바케) - 아스키코드 변환기">
+  <meta property="og:site_name" content="아스키코드 변환기">
+  <meta property="og:description" content="엑셀 CSV UTF-8 BOM 해결법과 Ã­Â•Âœ 모지바케 원인, 코드로 인코딩 구분·복구하는 법을 정리했습니다.">
+  <meta property="og:url" content="https://ascii.pe.kr/guides/korean-encoding-fix.html">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/x-icon" sizes="any" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9677892204769800" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo" aria-label="아스키코드 변환기 홈">
+        <span class="logo-mark" aria-hidden="true">^_^</span>
+        <span class="logo-text">아스키코드 변환기<small>ASCII · Unicode Toolkit</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+        <a href="../index.html">변환기</a>
+        <a href="../index.html#quick-tools">빠른 도구</a>
+        <a href="../ascii-table.html">아스키 표</a>
+        <a href="../symbols.html">특수문자</a>
+        <a href="ascii-code-guide.html" aria-current="page">가이드</a>
+        <a href="../about.html">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="article-wrap">
+      <nav class="breadcrumb" aria-label="위치 경로">
+        <a href="../index.html">홈</a><span class="sep">›</span><a href="ascii-code-guide.html">가이드</a><span class="sep">›</span><span>한글 깨짐 해결 가이드</span>
+      </nav>
+
+      <header class="article-head">
+        <span class="guide-tag">실전 가이드</span>
+        <h1>UTF-8 · EUC-KR 한글 깨짐 해결 가이드</h1>
+        <div class="article-meta">
+          <span>읽는 시간 약 11분</span>
+          <span>주제: 엑셀 CSV · UTF-8 BOM · 모지바케 · EUC-KR/CP949</span>
+          <span>업데이트: 2026. 12. 21.</span>
+        </div>
+      </header>
+
+      <article class="article-body">
+        <p>엑셀에서 CSV를 열었더니 <code class="inline-code">í•œê¸€</code>, <code class="inline-code">Ã­Â•Âœ</code>, <code class="inline-code">ÇÑ±Û</code> 같은 글자가 나오고, 웹 페이지나 DB에는 한글이 물음표·네모로 보입니다. 이 모든 것은 글자가 저장된 <strong>인코딩(바이트 규칙)</strong>과 읽는 쪽이 가정한 인코딩이 다를 때 생깁니다. 이 글에서는 가장 흔한 <strong>엑셀 CSV 한글 깨짐</strong>부터 <strong>모지바케(Ã­Â•Âœ)</strong>의 원인, 코드로 구분하고 복구하는 법까지 정리합니다.</p>
+
+        <div class="toc" aria-label="목차">
+          <strong>이 글에서 다루는 내용</strong>
+          <ol>
+            <li><a href="#cause">한글 깨짐의 3가지 원인</a></li>
+            <li><a href="#excel">엑셀 CSV 한글 깨짐 — UTF-8 BOM으로 해결</a></li>
+            <li><a href="#patterns">모지바케 패턴 읽는 법 (Ã­Â•Âœ, í•œê¸€, ÇÑ±Û)</a></li>
+            <li><a href="#recover">깨진 글자 복구 도구</a></li>
+            <li><a href="#code">코드로 인코딩 구분하고 고치기</a></li>
+            <li><a href="#web-db">웹·서버·DB 체크리스트</a></li>
+            <li><a href="#checklist">예방 체크리스트</a></li>
+          </ol>
+        </div>
+
+        <h2 id="cause">1. 한글 깨짐의 3가지 원인</h2>
+        <p>한글은 아스키 영문과 달리 1바이트에 담을 수 없습니다. 그래서 "어떤 바이트 조합이 어떤 글자인지" 정하는 인코딩 규칙이 필요합니다. 대표적으로 <strong>UTF-8</strong>(전 세계 표준, 한글 3바이트)과 <strong>EUC-KR/CP949</strong>(국내 레거시, 한글 2바이트)가 있습니다.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>원인</th><th>무슨 일이 일어나나</th><th>겉모습</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>① 인코딩 불일치</strong></td><td>UTF-8로 저장한 파일을 EUC-KR(CP949)로 읽거나, 반대로 EUC-KR 파일을 UTF-8로 읽음</td><td><code>í•œê¸€</code>, <code>ÇÑ±Û</code>, <code>한글</code>이 깨진 글자로 표시</td></tr>
+              <tr><td><strong>② 이중 인코딩(모지바케)</strong></td><td>이미 UTF-8 바이트를 다른 인코딩으로 잘못 읽어 만든 문자열을 다시 UTF-8로 저장 → 두 번 꼬임</td><td><code>Ã­Â•Âœ</code>, <code>ÃªÂ¸â‚¬</code>처럼 Ã·Â·ì·ë·ê가 반복</td></tr>
+              <tr><td><strong>③ 글꼴 문제</strong></td><td>인코딩은 맞는데 글꼴에 그 글자 모양이 없음 (이모지·특수문자·옛한글에서 흔함)</td><td><code>□</code>(네모), <code>?</code>, 빈 사각형. 복사해 보면 원래 글자일 수 있음</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn"><strong>③을 먼저 구분하세요:</strong> 화면에 <code>□</code>로 보여도 복사해서 메모장에 붙였을 때 원래 한글이 나온다면 인코딩 문제가 아니라 글꼴 문제입니다. 반대로 복사한 글자 자체가 <code>í•œê¸€</code>처럼 이상하다면 인코딩이 꼬인 것입니다.</div>
+
+        <h2 id="excel">2. 엑셀 CSV 한글 깨짐 — UTF-8 BOM으로 해결</h2>
+        <p>엑셀(특히 Windows 한글판)은 <strong>BOM(바이트 순서 표시)이 없는 UTF-8 CSV</strong>를 만나면 시스템 기본 인코딩(한국어 Windows에서는 CP949)으로 읽으려 합니다. 그래서 웹사이트에서 받은 UTF-8 CSV를 그냥 더블클릭해 열면 한글이 깨집니다. 해결 방법은 두 가지입니다.</p>
+
+        <h3>방법 A — 파일을 열 때 인코딩을 직접 지정 (원본은 그대로)</h3>
+        <ol>
+          <li>엑셀을 빈 통합 문서로 열고 <strong>데이터 → 데이터 가져오기 → 텍스트/CSV에서</strong>를 선택합니다.</li>
+          <li>CSV 파일을 고르면 미리보기 창이 뜹니다. 왼쪽 위 <strong>파일 원본(File Origin)</strong>을 <strong>65001: Unicode (UTF-8)</strong>로 바꿉니다.</li>
+          <li>한글이 정상으로 보이면 <strong>로드</strong>를 누릅니다. (구분 기호가 쉼표로 맞는지도 확인하세요.)</li>
+        </ol>
+
+        <h3>방법 B — UTF-8 BOM을 붙여 저장 (다른 사람도 더블클릭으로 열 수 있게)</h3>
+        <p>엑셀은 파일 맨 앞 3바이트 <code class="inline-code">EF BB BF</code>(BOM, U+FEFF)가 있으면 "이 파일은 UTF-8이구나" 하고 올바르게 읽습니다. 엑셀에서 <strong>다른 이름으로 저장 → 파일 형식: CSV UTF-8(쉼표로 구분)(*.csv)</strong>을 고르면 BOM이 붙은 UTF-8 CSV가 만들어집니다.</p>
+        <div class="callout warn"><strong>주의:</strong> 같은 저장 목록의 <code>CSV(쉼표로 구분)(*.csv)</code>는 BOM 없는 ANSI(한국어 Windows에서는 CP949)로 저장됩니다. 국내 엑셀에서는 열리지만 해외 사용자·웹 서비스·파이썬에서는 깨질 수 있으니 <strong>CSV UTF-8</strong>을 고르세요. 메모장에서 저장할 때도 "다른 이름으로 저장 → 인코딩: UTF-8(BOM)"을 선택합니다. (Windows 10 최신 메모장은 기본이 UTF-8<em>BOM 없음</em>입니다.)</div>
+
+        <h3>프로그램에서 CSV를 만들 때 (BOM 포함)</h3>
+        <pre class="code-block"><span class="c"># 파이썬 — 엑셀에서 열어도 한글이 깨지지 않는 CSV</span>
+<span class="k">import</span> csv
+<span class="k">with</span> open(<span class="s">"output.csv"</span>, <span class="s">"w"</span>, encoding=<span class="s">"utf-8-sig"</span>, newline=<span class="s">""</span>) <span class="k">as</span> f:
+    w = csv.writer(f)
+    w.writerow([<span class="s">"이름"</span>, <span class="s">"점수"</span>])
+    w.writerow([<span class="s">"홍길동"</span>, 90])
+<span class="c"># "utf-8-sig" 가 BOM(EF BB BF)을 자동으로 붙여 줍니다. 읽을 때도 utf-8-sig 로 읽으면 BOM이 제거됩니다.</span>
+
+<span class="c"># pandas</span>
+df.to_csv(<span class="s">"output.csv"</span>, index=<span class="k">False</span>, encoding=<span class="s">"utf-8-sig"</span>)
+
+<span class="c"># 파일이 어떤 인코딩인지 확인 (BOM이 있으면 'utf-8-sig')</span>
+<span class="k">with</span> open(<span class="s">"output.csv"</span>, <span class="s">"rb"</span>) <span class="k">as</span> f:
+    print(f.read(3))   <span class="c"># b'\xef\xbb\xbf' 이면 BOM 포함 UTF-8</span></pre>
+        <pre class="code-block"><span class="c"># 이미 만든 UTF-8 CSV에 BOM만 붙이기 (파이썬)</span>
+data = open(<span class="s">"input.csv"</span>, <span class="s">"rb"</span>).read()
+open(<span class="s">"output.csv"</span>, <span class="s">"wb"</span>).write((<span class="k">b</span><span class="s">"\xef\xbb\xbf"</span> + data) <span class="k">if</span> <span class="k">not</span> data.startswith(<span class="k">b</span><span class="s">"\xef\xbb\xbf"</span>) <span class="k">else</span> data)</pre>
+        <div class="callout tip"><strong>한 줄 요약:</strong> 웹·스크립트에서 만든 CSV는 <strong>UTF-8 + BOM</strong>(<code>utf-8-sig</code>)으로 저장하면 한국어 엑셀에서 바로 열립니다. 반대로 시스템이 BOM을 싫어하는 곳(JSON·API·리눅스 설정 파일)에는 BOM을 붙이지 마세요.</div>
+
+        <h2 id="patterns">3. 모지바케 패턴 읽는 법 (Ã­Â•Âœ, í•œê¸€, ÇÑ±Û)</h2>
+        <p>깨진 글자의 생김새만 봐도 원인을 짐작할 수 있습니다. 핵심은 <strong>"원래 UTF-8 바이트를 CP1252/Latin-1(서유럽 문자) 표로 잘못 해석"</strong>했는지, <strong>"EUC-KR 바이트를 그렇게 해석"</strong>했는지 구분하는 것입니다.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>깨진 모양</th><th>원래 글자</th><th>무슨 일이 있었나</th><th>해결</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">í•œê¸€</td><td>한글</td><td>UTF-8 바이트 <code>ED 95 9C EA B8 80</code>을 CP1252(Latin-1)로 읽음</td><td>CP1252 → 바이트로 되돌려 UTF-8로 해독</td></tr>
+              <tr><td class="mono">Ã­Â•Âœ</td><td>한</td><td>위 <code>í•œ</code>를 다시 한 번 잘못 저장·해독한 <strong>이중 인코딩</strong></td><td>같은 방식으로 2단계 해독 (아래 도구 사용)</td></tr>
+              <tr><td class="mono">ÇÑ±Û</td><td>한글</td><td>EUC-KR 바이트 <code>C7 D1 B1 DB</code>를 CP1252(Latin-1)로 읽음</td><td>CP1252 → 바이트로 되돌려 EUC-KR로 해독</td></tr>
+              <tr><td class="mono">ì•ˆë…•</td><td>안녕</td><td>UTF-8 바이트 <code>EC 95 88 EB 85 95</code>을 CP1252로 읽음</td><td>CP1252 → UTF-8로 해독</td></tr>
+              <tr><td class="mono">占쏙옙 / 癲ル슢</td><td>한글</td><td>EUC-KR 바이트를 UTF-8 디코더가 억지로 해석(대체 문자 발생)</td><td>원본 바이트 보존 여부에 따라 복구. 대부분 이미 손실</td></tr>
+              <tr><td class="mono">??</td><td>한글</td><td>인코딩이 아니라 저장 단계에서 물음표로 치환(변환 불가)</td><td>대개 복구 불가 — 원본·백업 필요</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>같은 글자라도 인코딩마다 바이트가 완전히 다릅니다. 아래 표를 보면 왜 "잘못 읽으면 복구 가능하지만, 저장하며 <code>?</code>로 바꿔 버리면 복구 불가"인지 이해됩니다.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>글자</th><th>유니코드</th><th>UTF-8 (3바이트)</th><th>EUC-KR/CP949 (2바이트)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">한</td><td class="mono">U+D55C</td><td class="mono">ED 95 9C</td><td class="mono">C7 D1</td></tr>
+              <tr><td class="mono">글</td><td class="mono">U+AE00</td><td class="mono">EA B8 80</td><td class="mono">B1 DB</td></tr>
+              <tr><td class="mono">가</td><td class="mono">U+AC00</td><td class="mono">EA B0 80</td><td class="mono">B0 A1</td></tr>
+              <tr><td class="mono">안</td><td class="mono">U+C548</td><td class="mono">EC 95 88</td><td class="mono">BE C8</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="recover">4. 깨진 글자 복구 도구</h2>
+        <div class="guide-tool">
+          <h3>깨진 글자를 붙여넣으면 복구 후보를 찾아 드립니다</h3>
+          <p>입력한 문자열의 문자 코드를 CP1252/Latin-1 바이트로 되돌린 뒤 <strong>UTF-8</strong>과 <strong>EUC-KR</strong>로 다시 해독해 봅니다. 이중 인코딩(<code>Ã­Â•Âœ</code>)은 2단계까지 시도합니다. 결과는 예상값이므로 원본과 비교해 확인하세요. 입력 내용은 서버로 전송되지 않습니다.</p>
+          <label class="field-label" for="kRecoverInput">깨진 문자열</label>
+          <textarea id="kRecoverInput" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="복구할 깨진 문자열"></textarea>
+          <div class="q-actions" style="margin-top:10px;">
+            <button type="button" class="btn sm" id="kRecoverClear">비우기</button>
+            <span class="chips-label" style="margin-left:6px;">예시</span>
+            <button type="button" class="chip k-sample" data-text="Ã­Â•Âœ">Ã­Â•Âœ (이중)</button>
+            <button type="button" class="chip k-sample" data-text="í•œê¸€">í•œê¸€ (UTF-8→CP1252)</button>
+            <button type="button" class="chip k-sample" data-text="ÇÑ±Û">ÇÑ±Û (EUC-KR→CP1252)</button>
+            <button type="button" class="chip k-sample" data-text="ì•ˆë…•">ì•ˆë…• (안녕)</button>
+          </div>
+          <div id="kBytes" style="margin-top:10px;font-size:.82rem;color:var(--muted);font-family:var(--font-mono);word-break:break-all;"></div>
+          <div id="kNoResult" class="msg-note" hidden></div>
+          <div id="kCandidates" aria-live="polite"></div>
+        </div>
+
+        <h2 id="code">5. 코드로 인코딩 구분하고 고치기</h2>
+        <h3>파이썬 — 바이트를 직접 검사</h3>
+        <p>파일은 <strong>바이트(bytes)</strong>로 읽고, 어느 인코딩으로 해독되는지 확인하는 것이 가장 확실합니다.</p>
+        <pre class="code-block"><span class="k">from</span> pathlib <span class="k">import</span> Path
+
+data = Path(<span class="s">"sample.csv"</span>).read_bytes()
+
+<span class="c"># 1) BOM 확인 (EF BB BF)</span>
+print(<span class="s">"BOM:"</span>, data.startswith(<span class="k">b</span><span class="s">"\xef\xbb\xbf"</span>))
+
+<span class="c"># 2) UTF-8로 읽히는지 시도</span>
+<span class="k">try</span>:
+    text = data.decode(<span class="s">"utf-8-sig"</span>)   <span class="c"># utf-8-sig 는 BOM이 있으면 제거</span>
+    print(<span class="s">"UTF-8 정상:"</span>, text[:30])
+<span class="k">except</span> UnicodeDecodeError:
+    <span class="k">try</span>:
+        text = data.decode(<span class="s">"cp949"</span>)   <span class="c"># EUC-KR 확장(한국어 Windows 기본)</span>
+        print(<span class="s">"CP949 로 해독:"</span>, text[:30])
+    <span class="k">except</span> UnicodeDecodeError:
+        print(<span class="s">"알 수 없는 인코딩"</span>)
+
+<span class="c"># 3) 모지바케(í•œê¸€) 복구 함수</span>
+<span class="k">def</span> fix_mojibake(s):
+    <span class="k">for</span> _ <span class="k">in</span> <span class="k">range</span>(3):
+        <span class="k">try</span>:
+            s2 = s.encode(<span class="s">"cp1252"</span>).decode(<span class="s">"utf-8"</span>)
+            <span class="k">if</span> s2 == s: <span class="k">break</span>
+            s = s2
+        <span class="k">except</span> (UnicodeEncodeError, UnicodeDecodeError):
+            <span class="k">break</span>
+    <span class="k">return</span> s
+
+print(fix_mojibake(<span class="s">"í•œê¸€"</span>))   <span class="c"># 한글</span>
+print(fix_mojibake(<span class="s">"Ã­Â•Âœ"</span>))  <span class="c"># 한</span></pre>
+
+        <h3>자바스크립트 — TextDecoder로 해독</h3>
+        <pre class="code-block"><span class="c">// UTF-8 / EUC-KR 디코더 (브라우저·Node 18+ 공통)</span>
+<span class="k">const</span> euckr = <span class="k">new</span> TextDecoder(<span class="s">"euc-kr"</span>, { fatal: <span class="k">true</span> });
+euckr.decode(<span class="k">new</span> Uint8Array([0xC7, 0xD1, 0xB1, 0xDB]));  <span class="c">// "한글"</span>
+
+<span class="c">// 서버 응답이 깨질 때 (fetch)</span>
+<span class="k">const</span> res = <span class="k">await</span> fetch(url);
+<span class="k">const</span> buf = <span class="k">await</span> res.arrayBuffer();
+<span class="k">const</span> text = <span class="k">new</span> TextDecoder(<span class="s">"euc-kr"</span>).decode(buf);
+
+<span class="c">// Node.js 파일 읽기</span>
+<span class="c">// fs.readFileSync("file.txt", "utf8")  ← 인코딩을 명시</span>
+<span class="c">// EUC-KR 파일은 iconv-lite 같은 라이브러리로 디코딩</span></pre>
+
+        <h3>MySQL — 테이블·연결 문자셋 확인</h3>
+        <pre class="code-block"><span class="c">-- 서버 기본 문자셋 확인</span>
+SHOW VARIABLES LIKE 'character_set%';
+
+<span class="c">-- 저장된 값의 실제 바이트 확인 ("한글"이 UTF-8이면 ED959CEAB880)</span>
+SELECT HEX(name), name FROM users LIMIT 5;
+
+<span class="c">-- 테이블 문자셋 변경 (이모지까지 저장하려면 utf8mb4)</span>
+ALTER TABLE users CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;</pre>
+        <p>MySQL의 <code class="inline-code">utf8</code>은 최대 3바이트까지만 지원해 이모지를 저장하면 오류가 납니다. <strong>utf8mb4</strong>를 사용하세요. 연결할 때도 애플리케이션에서 문자셋을 지정해야 합니다. (PHP: <code class="inline-code">mysqli_set_charset($conn, "utf8mb4")</code>, JDBC: <code class="inline-code">characterEncoding=UTF-8</code>, Python: <code class="inline-code">charset="utf8mb4"</code>)</p>
+
+        <h2 id="web-db">6. 웹·서버·DB 체크리스트</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>위치</th><th>확인할 것</th><th>예시</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>HTML 파일</td><td><code>&lt;head&gt;</code> 첫 부분에 charset 선언 (BOM 없는 UTF-8로 저장)</td><td class="mono">&lt;meta charset="UTF-8"&gt;</td></tr>
+              <tr><td>HTTP 응답 헤더</td><td>서버가 보내는 Content-Type의 charset이 UTF-8인지 (헤더가 meta보다 우선)</td><td class="mono">Content-Type: text/html; charset=utf-8</td></tr>
+              <tr><td>웹 서버</td><td>Apache/Nginx 기본 문자셋</td><td class="mono">AddDefaultCharset UTF-8 / charset utf-8;</td></tr>
+              <tr><td>DB 테이블·연결</td><td>utf8mb4 + 연결 문자셋</td><td class="mono">character-set-server=utf8mb4</td></tr>
+              <tr><td>파일 읽기/쓰기</td><td>항상 encoding 명시</td><td class="mono">open(..., encoding="utf-8")</td></tr>
+              <tr><td>CSV (엑셀용)</td><td>BOM 포함 UTF-8</td><td class="mono">encoding="utf-8-sig"</td></tr>
+              <tr><td>URL의 한글</td><td>%ED%95%9C%EA%B8%80은 UTF-8 바이트의 퍼센트 인코딩. EUC-KR 주소(%C7%D1)와 구분</td><td><a href="../url-encode.html">URL 인코딩 변환기</a></td></tr>
+              <tr><td>이메일·첨부</td><td>MIME 헤더의 charset=UTF-8·Content-Transfer-Encoding</td><td class="mono">charset="UTF-8"</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="checklist">7. 예방 체크리스트</h2>
+        <ol>
+          <li><strong>만드는 쪽(내부)은 UTF-8로 통일</strong>하고, <strong>엑셀에 넘길 CSV만 UTF-8 BOM</strong>으로 저장합니다. JSON·코드·설정 파일에는 BOM을 넣지 않습니다.</li>
+          <li>파일을 주고받을 때 "UTF-8"인지 "EUC-KR(ANSI)"인지 <strong>이름을 붙여</strong> 전달합니다.</li>
+          <li>이미 깨진 글자를 다시 다른 인코딩으로 바꾸지 말고, <strong>원본 파일·바이트를 백업</strong>한 뒤 복구하세요. <code>?</code>로 바뀐 글자는 되살릴 수 없습니다.</li>
+          <li>웹페이지가 깨지면 <strong>응답 헤더 → meta charset → 파일 저장 인코딩</strong> 순서로 확인합니다.</li>
+          <li>복구가 안 되는 글자가 섞여 있다면 <a href="unicode-utf8-guide.html">유니코드 vs UTF-8 가이드</a>에서 코드 포인트와 UTF-8 원리를, 특정 문자의 바이트 값은 <a href="../index.html">문자 ↔ 코드 변환기</a>에서 확인하세요.</li>
+        </ol>
+        <div class="callout tip"><strong>정리:</strong> 한글 깨짐은 대부분 <strong>"UTF-8로 저장하고, UTF-8로 읽는다"</strong>는 한 가지 규칙만 지키면 사라집니다. 예외는 엑셀 CSV 하나 — 엑셀에는 <strong>BOM</strong>을 붙여 주세요.</div>
+
+        <div class="cta-card">
+          <div>
+            <h3>깨진 문자의 코드값이 궁금하다면</h3>
+            <p>문자 ↔ 코드 변환기에 깨진 글자를 넣으면 유니코드 U+ 값, UTF-8 바이트, HTML 엔티티를 바로 보여 줍니다.</p>
+          </div>
+          <a class="cta-btn" href="../index.html">변환기 열기 →</a>
+        </div>
+
+        <nav class="article-nav" aria-label="다른 가이드">
+          <a href="control-characters.html"><span>이전 글</span>엔터(CR/LF)·탭·ESC 제어문자 완벽 정리 →</a>
+          <a href="unicode-utf8-guide.html"><span>함께 보기</span>유니코드와 UTF-8의 차이 →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">^_^</span>
+            <span class="logo-text">아스키코드 변환기<small>ASCII · Unicode Toolkit</small></span>
+          </a>
+          <p>문자와 코드를 오가는 가장 빠른 방법. 아스키코드·유니코드·UTF-8·HTML 엔티티·URL 인코딩을 브라우저에서 안전하게 변환합니다. 입력 내용은 서버로 전송되지 않습니다.</p>
+        </div>
+        <div class="footer-col">
+          <h4>도구</h4>
+          <ul>
+            <li><a href="../index.html">문자 ↔ 코드 변환기</a></li>
+            <li><a href="../ascii-table.html">아스키코드 전체 표</a></li>
+            <li><a href="../symbols.html">특수문자 모음</a></li>
+            <li><a href="../blank.html">공백문자·투명 닉네임 복사</a></li>
+            <li><a href="../ascii-art.html">아스키 아트 만들기</a></li>
+            <li><a href="../url-encode.html">URL 인코딩 변환기</a></li>
+            <li><a href="../html-entities.html">HTML 엔티티 표</a></li>
+            <li><a href="../char-count.html">글자수 세기·바이트 계산기</a></li>
+            <li><a href="../emoji.html">한글 검색 이모지 복사</a></li>
+            <li><a href="../base-convert.html">진수·Base64 변환기</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>가이드</h4>
+          <ul>
+            <li><a href="ascii-code-guide.html">아스키코드 원리와 구성</a></li>
+            <li><a href="unicode-utf8-guide.html">유니코드 vs UTF-8, 한글 깨짐</a></li>
+            <li><a href="url-encoding-html-entity-guide.html">URL 인코딩과 HTML 엔티티</a></li>
+            <li><a href="escape-characters-guide.html">이스케이프 문자 정리</a></li>
+            <li><a href="control-characters.html">제어문자(CR·LF·TAB·ESC) 정리</a></li>
+            <li><a href="korean-encoding-fix.html">한글 깨짐 해결 (CSV·EUC-KR)</a></li>
+            <li><a href="nickname-symbols.html">게임 닉네임·SNS 꾸미기 기호</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>안내</h4>
+          <ul>
+            <li><a href="../about.html">사이트 소개</a></li>
+            <li><a href="../privacy.html">개인정보처리방침</a></li>
+            <li><a href="../contact.html">문의하기</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="footerYear">2026</span> 아스키코드 변환기. 모든 변환은 브라우저에서 처리됩니다.</span>
+        <span>문의: dnflghdyd@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/visit-counter.js"></script>
+  <script src="../js/korean-encoding.js"></script>
+</body>
+</html>

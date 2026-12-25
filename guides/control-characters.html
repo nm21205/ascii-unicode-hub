@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>엔터(CR/LF)·탭(TAB)·스페이스·ESC 제어문자 완벽 정리 (ASCII 0~31, 127) - 아스키코드 변환기 | ascii.pe.kr</title>
+  <meta name="description" content="아스키코드 변환기 | ASCII 0~31과 127 제어문자 중 실무에서 가장 많이 찾는 줄바꿈(LF 10, CR 13, CRLF vs LF), 탭(TAB 9), 스페이스(32), NULL(0), ESC(27), DEL(127) 코드를 표로 정리하고 윈도우·맥·리눅스 줄바꿈 문제 해결법과 변환 도구를 제공합니다.">
+  <meta name="keywords" content="제어문자, 아스키 제어문자, CR LF 차이, CRLF, LF, 줄바꿈 문자, 탭 문자, ESC 코드, 0x1B, NUL, DEL 127, 윈도우 줄바꿈, dos2unix, \r\n">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ascii.pe.kr/guides/control-characters.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="엔터(CR/LF)·탭(TAB)·스페이스·ESC 제어문자 완벽 정리 (ASCII 0~31, 127) - 아스키코드 변환기">
+  <meta property="og:site_name" content="아스키코드 변환기">
+  <meta property="og:description" content="CR·LF·CRLF·TAB·ESC·NUL·DEL 코드 표와 윈도우·맥·리눅스 줄바꿈 문제 해결법, 간이 변환기까지 한 번에 정리합니다.">
+  <meta property="og:url" content="https://ascii.pe.kr/guides/control-characters.html">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/x-icon" sizes="any" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9677892204769800" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo" aria-label="아스키코드 변환기 홈">
+        <span class="logo-mark" aria-hidden="true">^_^</span>
+        <span class="logo-text">아스키코드 변환기<small>ASCII · Unicode Toolkit</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+        <a href="../index.html">변환기</a>
+        <a href="../index.html#quick-tools">빠른 도구</a>
+        <a href="../ascii-table.html">아스키 표</a>
+        <a href="../symbols.html">특수문자</a>
+        <a href="ascii-code-guide.html" aria-current="page">가이드</a>
+        <a href="../about.html">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="article-wrap">
+      <nav class="breadcrumb" aria-label="위치 경로">
+        <a href="../index.html">홈</a><span class="sep">›</span><a href="ascii-code-guide.html">가이드</a><span class="sep">›</span><span>제어문자(CR·LF·TAB·ESC) 완벽 정리</span>
+      </nav>
+
+      <header class="article-head">
+        <span class="guide-tag">실전 가이드</span>
+        <h1>엔터(CR/LF)·탭(TAB)·스페이스·ESC 제어문자 완벽 정리</h1>
+        <div class="article-meta">
+          <span>읽는 시간 약 10분</span>
+          <span>주제: ASCII 제어문자 0~31 · 127 · 줄바꿈 · TAB · ESC</span>
+          <span>업데이트: 2026. 12. 21.</span>
+        </div>
+      </header>
+
+      <article class="article-body">
+        <p>엔터를 쳤을 때 실제로 들어가는 글자는 무엇일까요? 메모장에 적은 줄바꿈과 리눅스 서버에서 받은 파일의 줄바꿈은 <strong>같아 보여도 다른 바이트</strong>일 수 있습니다. 윈도우에서 만든 CSV를 올렸더니 Git이 파일 전체를 바뀐 것으로 표시하거나, 파이썬이 <code class="inline-code">TabError</code>로 멈추는 이유도 모두 <strong>제어문자(control character)</strong>에 있습니다. 이 글에서는 ASCII 0~31·127 제어문자 중 실무에서 가장 많이 찾는 값과 문제 해결법을 정리합니다.</p>
+
+        <div class="toc" aria-label="목차">
+          <strong>이 글에서 다루는 내용</strong>
+          <ol>
+            <li><a href="#what">제어문자란 무엇인가</a></li>
+            <li><a href="#tool">줄바꿈·제어문자 간이 변환기</a></li>
+            <li><a href="#table">제어문자 전체 표 (0~31, 127)</a></li>
+            <li><a href="#linebreak">CR(13)·LF(10)·CRLF 완벽 비교</a></li>
+            <li><a href="#tab">탭(TAB 9)과 스페이스(32)</a></li>
+            <li><a href="#nul-esc">NUL(0)·ESC(27)·DEL(127)</a></li>
+            <li><a href="#fix">윈도우·맥·리눅스 줄바꿈 문제 해결법</a></li>
+            <li><a href="#caution">BOM·NBSP 같은 눈에 안 보이는 문자</a></li>
+          </ol>
+        </div>
+
+        <h2 id="what">1. 제어문자란 무엇인가</h2>
+        <p>아스키코드(ASCII) 128개(0~127) 중 <strong>0~31과 127</strong>은 글자를 찍는 대신 프린터·터미널에 "줄을 바꿔라", "탭을 띄워라", "벨을 울려라" 같은 명령을 내리는 데 쓰입니다. 이것이 <strong>제어문자</strong>입니다.</p>
+        <ul>
+          <li><strong>0~31</strong>: 기능 제어용 32개 (NUL, CR, LF, TAB, ESC 등)</li>
+          <li><strong>32 (0x20) SPACE</strong>: 공백. 이때부터 출력 가능한 문자입니다.</li>
+          <li><strong>33~126</strong>: 영문 대소문자, 숫자, 문장부호 (출력 가능)</li>
+          <li><strong>127 (0x7F) DEL</strong>: 삭제(Delete). 제어문자로 분류합니다.</li>
+        </ul>
+        <p>전체 128개 값은 <a href="../ascii-table.html">아스키코드 전체 표</a>에서 분류 필터로 확인할 수 있습니다. 제어문자의 옛 이름(약어)은 통신 프로토콜에서 유래했고, 요즘 실무에서 실제로 자주 쓰는 것은 <strong>LF(10), CR(13), TAB(9), NUL(0), ESC(27), DEL(127)</strong> 정도입니다.</p>
+
+        <h2 id="tool">2. 줄바꿈·제어문자 간이 변환기</h2>
+        <div class="guide-tool">
+          <h3>텍스트를 넣고 줄바꿈을 바꾸거나, 보이지 않는 문자를 확인하세요</h3>
+          <p>아래 칸에 텍스트를 붙여넣으면 줄바꿈(<strong>␊ LF</strong>, <strong>␍ CR</strong>), 탭(⇥), 공백(·)을 보이게 표시하고 개수를 세어 줍니다. 버튼을 누르면 줄바꿈을 한 가지 형식으로 통일할 수 있습니다. 입력 내용은 서버로 전송되지 않습니다.</p>
+          <label class="field-label" for="ctrlInput">텍스트 입력</label>
+          <textarea id="ctrlInput" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="줄바꿈을 변환할 텍스트"></textarea>
+          <div class="q-actions" style="margin-top:10px;">
+            <button type="button" class="btn sm" id="ctrlToLf">LF (\n)로 통일 — 리눅스·맥</button>
+            <button type="button" class="btn sm" id="ctrlToCrlf">CRLF (\r\n)로 통일 — 윈도우</button>
+            <button type="button" class="btn sm" id="ctrlToCr">CR (\r)로 통일 — 고전 맥</button>
+            <button type="button" class="btn sm primary" id="ctrlCopy">현재 텍스트 복사</button>
+            <button type="button" class="btn sm" id="ctrlClear">비우기</button>
+          </div>
+          <div class="q-actions" style="margin-top:8px;">
+            <span class="chips-label">예시</span>
+            <button type="button" class="chip" id="ctrlEx1">Windows 줄바꿈(CRLF)</button>
+            <button type="button" class="chip" id="ctrlEx2">탭·ESC 섞인 로그</button>
+            <button type="button" class="chip" id="ctrlEx3">BOM + CRLF CSV</button>
+          </div>
+          <div id="ctrlStats" class="gt-stats" aria-live="polite"></div>
+          <pre id="ctrlPreview" class="gt-out" aria-label="보이지 않는 문자를 표시한 미리보기"></pre>
+        </div>
+
+        <h2 id="table">3. 제어문자 전체 표 (0~31, 127)</h2>
+        <p>표의 <strong>표기</strong> 열은 프로그래밍 언어에서 흔히 쓰는 이스케이프 표기입니다. 값이 16진수로 <code class="inline-code">0x0A</code>처럼 표시된 것은 아스키 10진수 값(10)을 16진수로 바꾼 것입니다.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>10진</th><th>16진</th><th>약어</th><th>표기</th><th>이름</th><th>하는 일 / 쓰이는 곳</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">0</td><td class="mono">0x00</td><td class="mono">NUL</td><td class="mono">\0</td><td>널 (NULL)</td><td>문자열의 끝 표시(C/C++). DB·파일에 들어가면 값이 잘리거나 오류가 납니다.</td></tr>
+              <tr><td class="mono">1</td><td class="mono">0x01</td><td class="mono">SOH</td><td class="mono">\x01</td><td>헤더 시작</td><td>옛 통신 프로토콜에서 헤더 시작을 알림</td></tr>
+              <tr><td class="mono">2</td><td class="mono">0x02</td><td class="mono">STX</td><td class="mono">\x02</td><td>본문 시작</td><td>본문(텍스트) 시작 표시</td></tr>
+              <tr><td class="mono">3</td><td class="mono">0x03</td><td class="mono">ETX</td><td class="mono">\x03</td><td>본문 끝</td><td>본문 끝 표시. Ctrl+C(인터럽트)와 같은 코드</td></tr>
+              <tr><td class="mono">4</td><td class="mono">0x04</td><td class="mono">EOT</td><td class="mono">\x04</td><td>전송 끝</td><td>Ctrl+D(EOF)와 같은 코드</td></tr>
+              <tr><td class="mono">5</td><td class="mono">0x05</td><td class="mono">ENQ</td><td class="mono">\x05</td><td>응답 요청</td><td>상대방에게 응답을 요청</td></tr>
+              <tr><td class="mono">6</td><td class="mono">0x06</td><td class="mono">ACK</td><td class="mono">\x06</td><td>확인 응답</td><td>정상 수신 확인</td></tr>
+              <tr><td class="mono">7</td><td class="mono">0x07</td><td class="mono">BEL</td><td class="mono">\a</td><td>벨 (Bell)</td><td>터미널에서 삑 소리를 냄. <code>\a</code> 또는 <code>\x07</code></td></tr>
+              <tr><td class="mono">8</td><td class="mono">0x08</td><td class="mono">BS</td><td class="mono">\b</td><td>백스페이스</td><td>커서를 한 칸 왼쪽으로. 문자를 지우는 Delete(127)와 다릅니다.</td></tr>
+              <tr><td class="mono">9</td><td class="mono">0x09</td><td class="mono">HT</td><td class="mono">\t</td><td>가로 탭 (TAB)</td><td>다음 탭 정지 위치(보통 8칸)로 이동</td></tr>
+              <tr><td class="mono">10</td><td class="mono">0x0A</td><td class="mono">LF</td><td class="mono">\n</td><td>줄바꿈 (Line Feed)</td><td>다음 줄로 이동. 리눅스·macOS의 줄 끝</td></tr>
+              <tr><td class="mono">11</td><td class="mono">0x0B</td><td class="mono">VT</td><td class="mono">\v</td><td>세로 탭</td><td>세로 방향 탭</td></tr>
+              <tr><td class="mono">12</td><td class="mono">0x0C</td><td class="mono">FF</td><td class="mono">\f</td><td>폼 피드</td><td>페이지 넘김. 프린터에서 새 페이지로 이동</td></tr>
+              <tr><td class="mono">13</td><td class="mono">0x0D</td><td class="mono">CR</td><td class="mono">\r</td><td>캐리지 리턴</td><td>커서를 현재 줄 맨 앞으로. 윈도우 줄바꿈은 CR+LF(<code>\r\n</code>)</td></tr>
+              <tr><td class="mono">14</td><td class="mono">0x0E</td><td class="mono">SO</td><td class="mono">\x0E</td><td>시프트 아웃</td><td>문자 집합 전환(옛 통신)</td></tr>
+              <tr><td class="mono">15</td><td class="mono">0x0F</td><td class="mono">SI</td><td class="mono">\x0F</td><td>시프트 인</td><td>문자 집합 복귀</td></tr>
+              <tr><td class="mono">16</td><td class="mono">0x10</td><td class="mono">DLE</td><td class="mono">\x10</td><td>데이터 링크 이스케이프</td><td>제어문자를 데이터로 전송할 때 사용</td></tr>
+              <tr><td class="mono">17</td><td class="mono">0x11</td><td class="mono">DC1</td><td class="mono">\x11</td><td>장치 제어 1</td><td>XON: 흐름 제어 재개 (Ctrl+Q)</td></tr>
+              <tr><td class="mono">18</td><td class="mono">0x12</td><td class="mono">DC2</td><td class="mono">\x12</td><td>장치 제어 2</td><td>장치별 보조 제어</td></tr>
+              <tr><td class="mono">19</td><td class="mono">0x13</td><td class="mono">DC3</td><td class="mono">\x13</td><td>장치 제어 3</td><td>XOFF: 흐름 제어 일시 정지 (Ctrl+S)</td></tr>
+              <tr><td class="mono">20</td><td class="mono">0x14</td><td class="mono">DC4</td><td class="mono">\x14</td><td>장치 제어 4</td><td>장치별 보조 제어</td></tr>
+              <tr><td class="mono">21</td><td class="mono">0x15</td><td class="mono">NAK</td><td class="mono">\x15</td><td>부정 응답</td><td>수신 실패 응답</td></tr>
+              <tr><td class="mono">22</td><td class="mono">0x16</td><td class="mono">SYN</td><td class="mono">\x16</td><td>동기</td><td>동기화 유휴 문자</td></tr>
+              <tr><td class="mono">23</td><td class="mono">0x17</td><td class="mono">ETB</td><td class="mono">\x17</td><td>전송 블록 끝</td><td>데이터 블록의 끝 표시</td></tr>
+              <tr><td class="mono">24</td><td class="mono">0x18</td><td class="mono">CAN</td><td class="mono">\x18</td><td>취소</td><td>전송 취소 (Ctrl+X)</td></tr>
+              <tr><td class="mono">25</td><td class="mono">0x19</td><td class="mono">EM</td><td class="mono">\x19</td><td>매체 끝</td><td>기록 매체의 끝 (Ctrl+Y)</td></tr>
+              <tr><td class="mono">26</td><td class="mono">0x1A</td><td class="mono">SUB</td><td class="mono">\x1A</td><td>대체</td><td>Windows 텍스트 파일의 EOF 표시 (Ctrl+Z)</td></tr>
+              <tr><td class="mono">27</td><td class="mono">0x1B</td><td class="mono">ESC</td><td class="mono">\x1B</td><td>이스케이프</td><td>ANSI 터미널의 색·커서 제어 시퀀스 시작. <code>\e</code>, <code>\033</code>로도 표기</td></tr>
+              <tr><td class="mono">28</td><td class="mono">0x1C</td><td class="mono">FS</td><td class="mono">\x1C</td><td>파일 구분자</td><td>구조화된 데이터의 파일 경계</td></tr>
+              <tr><td class="mono">29</td><td class="mono">0x1D</td><td class="mono">GS</td><td class="mono">\x1D</td><td>그룹 구분자</td><td>그룹 경계</td></tr>
+              <tr><td class="mono">30</td><td class="mono">0x1E</td><td class="mono">RS</td><td class="mono">\x1E</td><td>레코드 구분자</td><td>레코드(행) 경계</td></tr>
+              <tr><td class="mono">31</td><td class="mono">0x1F</td><td class="mono">US</td><td class="mono">\x1F</td><td>단위 구분자</td><td>필드(단위) 경계</td></tr>
+              <tr><td class="mono">32</td><td class="mono">0x20</td><td class="mono">SP</td><td class="mono">(공백)</td><td>스페이스</td><td><strong>제어문자가 아닌 출력 가능한 첫 문자</strong>. 경계를 보여 주려고 함께 적었습니다.</td></tr>
+              <tr><td class="mono">127</td><td class="mono">0x7F</td><td class="mono">DEL</td><td class="mono">\x7F</td><td>삭제 (Delete)</td><td>백스페이스(8)와 다른 문자. 터미널에서 Backspace 키가 127을 보내기도 합니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="linebreak">4. CR(13)·LF(10)·CRLF 완벽 비교</h2>
+        <p>가장 많이 헷갈리는 것이 <strong>줄바꿈</strong>입니다. 타자기에서 유래한 두 동작이 있습니다.</p>
+        <ul>
+          <li><strong>CR(Carriage Return, 13, <code class="inline-code">\r</code>)</strong>: 종이를 넘기지 않고 프린트 헤드를 줄 <strong>맨 앞</strong>으로 되돌리는 동작</li>
+          <li><strong>LF(Line Feed, 10, <code class="inline-code">\n</code>)</strong>: 종이를 한 줄 <strong>위로</strong> 넘기는(다음 줄로 가는) 동작</li>
+        </ul>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>운영체제 / 환경</th><th>줄 끝 바이트</th><th>표기</th><th>비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>윈도우 (메모장, CRLF 기본)</td><td class="mono">0D 0A</td><td class="mono">\r\n (CRLF)</td><td>엔터 한 번에 두 문자가 들어갑니다.</td></tr>
+              <tr><td>리눅스 · macOS(현대)</td><td class="mono">0A</td><td class="mono">\n (LF)</td><td>유닉스 계열 표준</td></tr>
+              <tr><td>고전 Mac OS(9 이전)</td><td class="mono">0D</td><td class="mono">\r (CR)</td><td>지금은 거의 쓰지 않지만 오래된 파일에 남아 있을 수 있습니다.</td></tr>
+              <tr><td>HTTP 헤더 · SMTP · 일부 네트워크 프로토콜</td><td class="mono">0D 0A</td><td class="mono">\r\n</td><td>프로토콜 표준이 CRLF를 요구합니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>그래서 <strong>윈도우에서 만든 파일을 리눅스에서 열면 줄 끝에 <code class="inline-code">^M</code>이 붙어 보이거나</strong>, 셸 스크립트 첫 줄이 <code class="inline-code">#!/bin/bash\r</code>가 되어 <code class="inline-code">bad interpreter</code> 오류가 나기도 합니다. 반대로 리눅스 파일을 윈도우 메모장에서 열면 요즘 메모장은 잘 처리하지만, 오래된 프로그램은 한 줄로 이어 붙여 버립니다.</p>
+        <pre class="code-block"><span class="c"># 같은 "안녕" 다음 줄에 "반가워"를 저장하면</span>
+리눅스·macOS : 61 6E 79 65 6F 6E 67 <span class="k">0A</span> 62 61 6E 67 0A ...
+윈도우        : 61 6E 79 65 6F 6E 67 <span class="k">0D 0A</span> 62 61 6E 67 0D 0A ...
+
+<span class="c"># 문자열 안의 줄바꿈을 LF로 통일하기</span>
+자바스크립트 : text.replace(/\r\n?/g, <span class="s">"\n"</span>)
+파이썬       : text.replace(<span class="s">"\r\n"</span>, <span class="s">"\n"</span>).replace(<span class="s">"\r"</span>, <span class="s">"\n"</span>)</pre>
+        <div class="callout warn"><strong>Git에서 파일 전체가 바뀐 것으로 보인다면</strong> 대부분 줄바꿈 차이입니다. 실제 코드가 바뀐 게 아니니, 커밋 전에 <code class="inline-code">git diff --ignore-cr-at-eol</code>로 확인하고 <code class="inline-code">.gitattributes</code>에 <code class="inline-code">* text=auto eol=lf</code>를 두어 팀 전체 줄바꿈을 통일하세요.</div>
+
+        <h2 id="tab">5. 탭(TAB 9)과 스페이스(32)</h2>
+        <p><strong>탭</strong>은 아스키 9(<code class="inline-code">\t</code>, 0x09)로, 커서를 다음 "탭 정지 위치"로 옮깁니다. 보통 8칸 간격이지만 편집기 설정에 따라 2칸·4칸으로 보여 줄 수 있습니다. 탭은 <strong>한 글자</strong>이지만 화면에서는 여러 칸처럼 보이기 때문에, <code class="inline-code">\t</code> 하나가 공백 8개와 똑같이 보여도 <strong>완전히 다른 문자</strong>입니다.</p>
+        <ul>
+          <li><strong>공백(스페이스)</strong>은 아스키 <strong>32(0x20, <code>\u0020</code>)</strong>입니다. 공백은 엄밀히 말해 제어문자가 아니라 출력 가능한 첫 문자입니다.</li>
+          <li>파이썬은 한 파일에서 탭과 공백을 섞으면 <code class="inline-code">TabError: inconsistent use of tabs and spaces in indentation</code> 오류를 냅니다. (파이썬 3 권장: 공백 4칸)</li>
+          <li>코드 편집기에서 "보이지 않는 문자 표시(공백·탭 보기)"를 켜면 탭은 <code class="inline-code">→</code>, 공백은 <code class="inline-code">·</code>로 보여서 구분할 수 있습니다.</li>
+          <li>표 데이터·고정폭 로그를 붙여넣을 때 값 사이 구분을 <strong>탭</strong>으로 하면 엑셀에 한 셀씩 붙여넣을 수 있습니다.</li>
+        </ul>
+        <pre class="code-block"><span class="c"># 탭을 공백 4칸으로 바꾸기 (파이썬)</span>
+text.expandtabs(4)
+
+<span class="c"># 공백 4칸을 탭으로 바꾸기 (자바스크립트)</span>
+text.replace(/    /g, <span class="s">"\t"</span>)
+
+<span class="c"># 탭이 들어 있는지 세기</span>
+text.split(<span class="s">"\t"</span>).length - 1</pre>
+
+        <h2 id="nul-esc">6. NUL(0)·ESC(27)·DEL(127) — 자주 만나는 곳</h2>
+        <h3>NUL (0, 0x00, <code class="inline-code">\0</code>)</h3>
+        <p>C/C++에서는 문자열 끝을 표시하는 널 종료 문자입니다. DB·CSV·HTML·JSON에서는 문자열 안에 <code class="inline-code">\0</code>이 들어가면 값이 중간에 잘리거나 저장이 거부될 수 있습니다. 웹 폼에서 "이상한 문자가 들어왔다"는 오류의 원인이 되기도 합니다.</p>
+        <h3>ESC (27, 0x1B, <code class="inline-code">\x1B</code> / <code class="inline-code">\e</code>)</h3>
+        <p>터미널의 색깔·굵기·커서 이동을 제어하는 <strong>ANSI 이스케이프 시퀀스</strong>는 ESC로 시작합니다. 예를 들어 <code class="inline-code">\x1b[31m</code>은 빨간 글자, <code class="inline-code">\x1b[0m</code>은 색 초기화입니다. 로그 파일이나 CLI 출력에 <code class="inline-code">\x1b[32m</code> 같은 값이 보이면 이 코드가 그대로 남은 것입니다. <code class="inline-code">^[[31m</code>처럼 보이는 것도 ESC 문자의 표현입니다.</p>
+        <pre class="code-block"><span class="c"># ANSI 색 코드 (터미널에서)</span>
+\x1b[31m빨간색\x1b[0m   <span class="c"># 31 = 빨강, 0 = 초기화</span>
+\x1b[32m초록색\x1b[0m   <span class="c"># 32 = 초록</span>
+\x1b[1;33m굵은 노랑\x1b[0m
+
+<span class="c"># ANSI 코드가 섞인 문자열에서 색코드만 제거 (자바스크립트)</span>
+text.replace(/\x1b\[[0-9;]*[A-Za-z]/g, <span class="s">""</span>)</pre>
+        <h3>DEL (127, 0x7F)</h3>
+        <p><strong>백스페이스(BS, 8)</strong>는 커서를 한 칸 왼쪽으로 옮기고, <strong>DEL(127)</strong>은 문자를 지우는 코드입니다. 터미널에서는 Backspace 키를 눌렀을 때 127이 전송되는 경우가 있어, <code class="inline-code">\x7F</code>가 보인다고 해서 무조건 오류는 아닙니다. 하지만 JSON·XML에는 제어문자(0~31, 127)를 그대로 넣을 수 없고, <code class="inline-code">\u0000</code>·<code class="inline-code">\u007F</code>처럼 이스케이프해야 합니다.</p>
+
+        <h2 id="fix">7. 윈도우·맥·리눅스 줄바꿈 문제 해결법</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>상황</th><th>해결 방법</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>VS Code</strong> — CRLF/LF 확인·변경</td><td>창 오른쪽 아래 상태 표시줄의 <code>CRLF</code> 또는 <code>LF</code>를 클릭 → "줄 끝 시퀀스 변경"에서 원하는 형식 선택. 파일 전체 저장 시 한 번에 바뀝니다. 기본값은 설정 <code>files.eol</code>에서 정할 수 있습니다.</td></tr>
+              <tr><td><strong>메모장++</strong></td><td>메뉴 <code>편집 → 줄 끝 문자 변환(EOL Conversion) → Unix(LF) / Windows(CR LF)</code> 선택 후 저장.</td></tr>
+              <tr><td><strong>Git</strong> — 커밋할 때 자동 변환</td><td>윈도우는 <code>git config --global core.autocrlf true</code>, macOS·리눅스는 <code>input</code>. 저장소에 <code>.gitattributes</code>로 <code>* text=auto eol=lf</code>를 추가하면 팀 전체가 LF로 통일됩니다.</td></tr>
+              <tr><td><strong>리눅스·macOS 명령줄</strong></td><td><code>dos2unix 파일</code> (윈도우 CRLF → LF), <code>unix2dos 파일</code> (반대). 도구가 없으면 <code>sed -i 's/\r$//' 파일</code> 또는 python 한 줄.</td></tr>
+              <tr><td><strong>파이썬</strong>으로 읽고 저장</td><td><code>open(path, "r", newline="")</code>로 읽어 <code>text.replace("\r\n", "\n")</code> 후 <code>newline="\n"</code>으로 저장. CSV는 <code>csv.reader</code>·<code>csv.writer</code>에 <code>newline=""</code>를 꼭 지정하세요.</td></tr>
+              <tr><td><strong>자바스크립트</strong></td><td><code>text.replace(/\r\n/g, "\n")</code>. CR만 남은 파일까지 처리하려면 <code>text.replace(/\r\n?/g, "\n")</code>.</td></tr>
+              <tr><td><strong>셸 스크립트 오류</strong> <code>bad interpreter: /bin/bash^M</code></td><td>스크립트가 CRLF입니다. <code>sed -i 's/\r$//' 스크립트.sh</code> 또는 <code>dos2unix 스크립트.sh</code> 후 <code>chmod +x</code>.</td></tr>
+              <tr><td><strong>어떤 줄바꿈인지 확인</strong></td><td>리눅스: <code>file 파일</code>, <code>cat -A 파일</code>(<code>^M$</code>가 보이면 CRLF), <code>sed -n l 파일</code>. 파이썬: <code>data.count(b"\r\n")</code>와 <code>data.count(b"\n")</code> 비교.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre class="code-block"><span class="c"># 파이썬: 개행 문자를 LF로 통일해서 저장</span>
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+p = Path(<span class="s">"input.txt"</span>)
+text = p.read_text(encoding=<span class="s">"utf-8"</span>).replace(<span class="s">"\r\n"</span>, <span class="s">"\n"</span>).replace(<span class="s">"\r"</span>, <span class="s">"\n"</span>)
+Path(<span class="s">"output.txt"</span>).write_text(text, encoding=<span class="s">"utf-8"</span>, newline=<span class="s">"\n"</span>)
+
+<span class="c"># 리눅스 셸: CRLF를 LF로 일괄 변환</span>
+$ sed -i 's/\r$//' *.csv</pre>
+
+        <h2 id="caution">8. BOM·NBSP 같은 눈에 안 보이는 문자</h2>
+        <p>줄바꿈·탭 말고도 "값이 안 맞는다"는 오류를 만드는 보이지 않는 문자가 있습니다.</p>
+        <ul>
+          <li><strong>BOM(U+FEFF, UTF-8에서는 EF BB BF)</strong>: UTF-8 파일 맨 앞에 붙는 표시. 엑셀 CSV 한글 깨짐을 막을 때 유용하지만, JSON·코드 파일 맨 앞에 있으면 파서가 오류를 냅니다. → <a href="korean-encoding-fix.html">한글 깨짐 해결 가이드</a></li>
+          <li><strong>NBSP(U+00A0, <code>&amp;nbsp;</code>)</strong>: 웹 페이지에서 복사한 텍스트에 섞여 일반 공백 검색·비교가 안 될 때가 있습니다.</li>
+          <li><strong>제로폭 공백(U+200B)</strong>: 눈에 보이지 않아 문자열 길이·검색이 예상과 달라집니다. → <a href="../blank.html">공백문자 복사기</a>에서 코드를 확인할 수 있습니다.</li>
+        </ul>
+        <div class="callout tip"><strong>정리:</strong> 제어문자 문제의 90%는 <strong>"내 파일의 줄바꿈이 LF인가 CRLF인가"</strong>에서 시작합니다. 편집기 상태 표시줄에서 확인하고, 팀·서버가 정한 한 가지 형식으로 통일하세요. 이 페이지 위의 <a href="#tool">간이 변환기</a>로 눈에 보이지 않는 문자를 바로 확인할 수 있습니다.</div>
+
+        <div class="cta-card">
+          <div>
+            <h3>제어문자도 아스키코드 값으로 바로 보고 싶다면</h3>
+            <p>아스키코드 전체 표에서 0~31·127 제어문자의 10진수·16진수·2진수 값과 이스케이프 표기를 확인하세요.</p>
+          </div>
+          <a class="cta-btn" href="../ascii-table.html">아스키코드 전체 표 →</a>
+        </div>
+
+        <nav class="article-nav" aria-label="다른 가이드">
+          <a href="escape-characters-guide.html"><span>이전 글</span>프로그래밍 이스케이프 문자 총정리 →</a>
+          <a href="korean-encoding-fix.html"><span>다음 글</span>UTF-8·EUC-KR 한글 깨짐 해결 가이드 →</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">^_^</span>
+            <span class="logo-text">아스키코드 변환기<small>ASCII · Unicode Toolkit</small></span>
+          </a>
+          <p>문자와 코드를 오가는 가장 빠른 방법. 아스키코드·유니코드·UTF-8·HTML 엔티티·URL 인코딩을 브라우저에서 안전하게 변환합니다. 입력 내용은 서버로 전송되지 않습니다.</p>
+        </div>
+        <div class="footer-col">
+          <h4>도구</h4>
+          <ul>
+            <li><a href="../index.html">문자 ↔ 코드 변환기</a></li>
+            <li><a href="../ascii-table.html">아스키코드 전체 표</a></li>
+            <li><a href="../symbols.html">특수문자 모음</a></li>
+            <li><a href="../blank.html">공백문자·투명 닉네임 복사</a></li>
+            <li><a href="../ascii-art.html">아스키 아트 만들기</a></li>
+            <li><a href="../url-encode.html">URL 인코딩 변환기</a></li>
+            <li><a href="../html-entities.html">HTML 엔티티 표</a></li>
+            <li><a href="../char-count.html">글자수 세기·바이트 계산기</a></li>
+            <li><a href="../emoji.html">한글 검색 이모지 복사</a></li>
+            <li><a href="../base-convert.html">진수·Base64 변환기</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>가이드</h4>
+          <ul>
+            <li><a href="ascii-code-guide.html">아스키코드 원리와 구성</a></li>
+            <li><a href="unicode-utf8-guide.html">유니코드 vs UTF-8, 한글 깨짐</a></li>
+            <li><a href="url-encoding-html-entity-guide.html">URL 인코딩과 HTML 엔티티</a></li>
+            <li><a href="escape-characters-guide.html">이스케이프 문자 정리</a></li>
+            <li><a href="control-characters.html">제어문자(CR·LF·TAB·ESC) 정리</a></li>
+            <li><a href="korean-encoding-fix.html">한글 깨짐 해결 (CSV·EUC-KR)</a></li>
+            <li><a href="nickname-symbols.html">게임 닉네임·SNS 꾸미기 기호</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>안내</h4>
+          <ul>
+            <li><a href="../about.html">사이트 소개</a></li>
+            <li><a href="../privacy.html">개인정보처리방침</a></li>
+            <li><a href="../contact.html">문의하기</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="footerYear">2026</span> 아스키코드 변환기. 모든 변환은 브라우저에서 처리됩니다.</span>
+        <span>문의: dnflghdyd@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/visit-counter.js"></script>
+  <script src="../js/control-chars.js"></script>
+</body>
+</html>
